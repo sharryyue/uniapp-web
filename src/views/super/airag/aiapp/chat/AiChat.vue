@@ -193,7 +193,7 @@
     presetQuestion.value = "";
     quickCommandData.value = [];
   })
-  
+
   /**
    * 获取应用id
    *
@@ -213,10 +213,10 @@
           appData.value = res.result;
           if (res.result && res.result.prologue) {
             prologue.value = res.result.prologue;
-          }  
+          }
           if (res.result && res.result.quickCommand) {
             quickCommandData.value = JSON.parse(res.result.quickCommand);
-          } 
+          }
           if (res.result && res.result.presetQuestion) {
             presetQuestion.value = res.result.presetQuestion;
           }
@@ -248,7 +248,7 @@
     }
 
   }
-  
+
   /**
    * 初始化聊天：用于icon点击
    */
@@ -257,7 +257,7 @@
     getApplicationData(value);
     initChartData(value);
   }
-  
+
   defineExpose({
     initChat
   })
@@ -285,7 +285,7 @@
     background: white;
     display: flex;
     overflow: hidden;
-    z-index: 999;
+    // z-index: 999;
     border: 1px solid #eeeeee;
     :deep(.ant-spin) {
       position: absolute;
