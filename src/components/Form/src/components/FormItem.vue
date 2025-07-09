@@ -19,6 +19,7 @@
   import { usePermission } from '/@/hooks/web/usePermission';
   import Middleware from './Middleware.vue';
   import { useLocaleStoreWithOut } from '/@/store/modules/locale';
+;
 
   export default defineComponent({
     name: 'BasicFormItem',
@@ -54,18 +55,14 @@
       formActionType: {
         type: Object as PropType<FormActionType>,
       },
-      // update-begin--author:liaozhiyang---date:20240605---for：【TV360X-857】解决禁用状态下触发校验
       clearValidate: {
         type: Function,
         default: null,
       },
-      // update-end-author:liaozhiyang---date:20240605---for：【TV360X-857】解决禁用状态下触发校验
-      // update-begin--author:liaozhiyang---date:20240625---for：【TV360X-1511】blur不生效
       formName: {
         type: String,
         default: '',
       },
-      // update-end--author:liaozhiyang---date:20240625---for：【TV360X-1511】blur不生效
     },
     setup(props, { slots }) {
       const { t } = useI18n();
@@ -80,6 +77,8 @@
       const getValues = computed(() => {
         const { allDefaultValues, formModel, schema } = props;
         const { mergeDynamicData } = props.formProps;
+        // 这边是formItem的的值 slot拿到的data值
+        console.log('model===')
         return {
           field: schema.field,
           model: formModel,
@@ -324,6 +323,7 @@
         }
         // update-end--author:liaozhiyang---date:20231013---for：【QQYUN-6679】input去空格
         const eventKey = `on${upperFirst(changeEvent)}`;
+
         const getRules = (): ValidationRule[] => {
           const dyRules = isFunction(dynamicRules) ? dynamicRules(unref(getValues)) : [];
           return [...dyRules, ...defRules];
@@ -411,7 +411,7 @@
           ...on,
           ...bindValue,
         };
-
+        console.log('compAttr', Comp);
         if (!renderComponentContent) {
           return <Comp {...compAttr} />;
         }
@@ -428,18 +428,13 @@
        * @updateBy:zyf
        */
       function renderLabelHelpMessage() {
-        //update-begin-author:taoyan date:2022-9-7 for: VUEN-2061【样式】online表单超出4个 .. 省略显示
         //label宽度支持自定义
         const { label: itemLabel, helpMessage, helpComponentProps, subLabel, labelLength } = props.schema;
-        // update-begin--author:liaozhiyang---date:20240724---for：【issues/6908】多语言无刷新切换时，BasicColumn和FormSchema里面的值不能正常切换
         const label = isFunction(itemLabel) ? itemLabel() : itemLabel;
-        // update-end--author:liaozhiyang---date:20240724---for：【issues/6908】多语言无刷新切换时，BasicColumn和FormSchema里面的值不能正常切换
         let showLabel: string = label + '';
-        // update-begin--author:liaozhiyang---date:20240517---for：【TV360X-98】label展示的文字必须和labelLength配置一致
         if (labelLength) {
           showLabel = showLabel.substr(0, labelLength);
         }
-        // update-end--author:liaozhiyang---date:20240517---for：【TV360X-98】label展示的文字必须和labelLength配置一致
         const titleObj = { title: label };
         const renderLabel = subLabel ? (
           <span>
@@ -450,7 +445,6 @@
         ) : (
           label
         );
-        //update-end-author:taoyan date:2022-9-7 for: VUEN-2061【样式】online表单超出4个 .. 省略显示
         const getHelpMessage = isFunction(helpMessage) ? helpMessage(unref(getValues)) : helpMessage;
         if (!getHelpMessage || (Array.isArray(getHelpMessage) && getHelpMessage.length === 0)) {
           return renderLabel;
@@ -490,17 +484,12 @@
               {...(itemProps as Recordable)}
               label={renderLabelHelpMessage()}
               rules={handleRules()}
-              // update-begin--author:liaozhiyang---date:20240514---for：【issues/1244】标识了必填，但是必填标识没显示
               validateFirst = { true }
-              // update-end--author:liaozhiyang---date:20240514---for：【issues/1244】标识了必填，但是必填标识没显示
               labelCol={labelCol}
               wrapperCol={wrapperCol}
             >
               <div style="display:flex">
-                {/* author: sunjianlei for: 【VUEN-744】此处加上 width: 100%; 因为要防止组件宽度超出 FormItem */}
-                {/* update-begin--author:liaozhiyang---date:20240510---for：【TV360X-719】表单校验不通过项滚动到可视区内 */}
                 <Middleware formName={props.formName} fieldName={field}>{getContent()}</Middleware>
-                {/* update-end--author:liaozhiyang---date:20240510---for：【TV360X-719】表单校验不通过项滚动到可视区内 */}
                 {showSuffix && <span class="suffix">{getSuffix}</span>}
               </div>
             </Form.Item>
@@ -515,14 +504,12 @@
         }
 
         const { baseColProps = {} } = props.formProps;
-        // update-begin--author:liaozhiyang---date:20230803---for：【issues-641】调整表格搜索表单的span配置无效
         const { getIsMobile } = useAppInject();
         let realColProps;
         realColProps = { ...baseColProps, ...colProps };
         if (colProps['span'] && !unref(getIsMobile)) {
           ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'].forEach((name) => delete realColProps[name]);
         }
-        // update-end--author:liaozhiyang---date:20230803---for：【issues-641】调整表格搜索表单的span配置无效
         const { isIfShow, isShow } = getShow();
         const values = unref(getValues);
 

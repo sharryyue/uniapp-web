@@ -29,7 +29,6 @@
       const getTitle = computed(() => {
         const { title, getSelectRows = () => {} } = props;
         let tit = title;
-
         if (isFunction(title)) {
           tit = title({
             selectRows: getSelectRows(),

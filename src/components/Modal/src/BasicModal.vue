@@ -16,7 +16,7 @@
       </ModalFooter>
     </template>
 
-    <!-- update-begin-author:taoyan date:2022-7-18 for:  modal弹窗 支持评论 slot -->
+    <!--  modal弹窗 支持评论 slot -->
     <a-row class="jeecg-modal-wrapper">
       <a-col :span="24-commentSpan" class="jeecg-modal-content">
         <ModalWrapper
@@ -38,14 +38,14 @@
           <slot></slot>
         </ModalWrapper>
       </a-col>
-      
+
       <a-col :span="commentSpan" class="jeecg-comment-outer">
         <slot name="comment"></slot>
       </a-col>
-      
+
     </a-row>
-    <!-- update-end-author:taoyan date:2022-7-18 for:  modal弹窗 支持评论 slot -->
-    
+    <!-- modal弹窗 支持评论 slot -->
+
     <template #[item]="data" v-for="item in Object.keys(omit($slots, 'default'))">
       <slot :name="item" v-bind="data || {}"></slot>
     </template>
@@ -106,21 +106,19 @@
           ...props,
           ...(unref(propsRef) as any),
         };
-        // update-begin--author:liaozhiyang---date:20240326---for：【QQYUN-8643】弹窗移动端弹窗统一全屏
         if (getIsMobile.value) {
           result.canFullscreen = false;
           result.defaultFullscreen = true;
         }
-        // update-end--author:liaozhiyang---date:20240326---for：【QQYUN-8643】弹窗移动端弹窗统一全屏
         return result;
       });
-        //update-begin-author:liusq date:2023-05-25 for:【issues/4856】Modal控件设置 :title = null 无效
+        // Modal控件设置 :title = null 无效
         //是否未设置标题
         const isNoTitle = computed(() => {
             //标题为空并且不含有标题插槽
             return !unref(getMergeProps).title && !slots.title;
         });
-        //update-end-author:liusq date:2023-05-25 for:【issues/4856】Modal控件设置 :title = null 无效
+        // Modal控件设置 :title = null 无效
 
       const { handleFullScreen, getWrapClassName, fullScreenRef } = useFullScreen({
         modalWrapperRef,
@@ -254,7 +252,6 @@
         handleFullScreen(e);
       }
 
-      //update-begin-author:taoyan date:2022-7-18 for: modal支持评论 slot
       const commentSpan = ref(0);
       watch(()=>props.enableComment, (flag)=>{
         handleComment(flag)
@@ -300,7 +297,6 @@
   });
 </script>
 <style lang="less">
-  /*update-begin-author:taoyan date:2022-7-27 for:modal评论区域样式*/
   .jeecg-comment-outer {
     border-left: 1px solid #f0f0f0;
     .ant-tabs-nav-wrap{
@@ -309,12 +305,9 @@
   }
   .jeecg-modal-content{
     >.scroll-container{
-      //update-begin---author:wangshuai---date:2023-12-05---for:【QQYUN-7297】表单讨论弹窗放大按钮时只显示一部分---
       padding: 6px;
-      //update-end---author:wangshuai---date:2023-12-05---for:【QQYUN-7297】表单讨论弹窗放大按钮时只显示一部分---
     }
   }
-  /*update-end-author:taoyan date:2022-7-27 for:modal评论区域样式*/
 
   // wrapper设为100%，兼容之前写过的弹窗自定义样式
   .jeecg-modal-wrapper,

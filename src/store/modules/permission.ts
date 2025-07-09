@@ -128,7 +128,7 @@ export const usePermissionStore = defineStore({
       const codeList = systemPermission.codeList;
       this.setPermCodeList(codeList);
       this.setAuthData(systemPermission);
-      
+
       //菜单路由
       const routeList = systemPermission.menu;
       return routeList;
@@ -268,9 +268,10 @@ export const usePermissionStore = defineStore({
           routeList = addSlashToRouteComponent(routeList);
           // 动态引入组件
           routeList = transformObjToRoute(routeList);
-
+          // console.log(" --- 构建后台路由菜单 --- before", routeList)
           // 构建后台路由菜单
           const backMenuList = transformRouteToMenu(routeList);
+          // console.log(" --- 构建后台路由菜单 --- after", routeList)
           this.setBackMenuList(backMenuList);
 
           // 删除meta.ignoreRoute项

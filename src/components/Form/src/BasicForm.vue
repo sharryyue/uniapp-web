@@ -2,6 +2,7 @@
   <Form v-bind="getBindValue" :class="getFormClass" ref="formElRef" :model="formModel" @keypress.enter="handleEnterPress">
     <Row v-bind="getRow">
       <slot name="formHeader"></slot>
+
       <template v-for="schema in getSchema" :key="schema.field">
         <FormItem
           :tableAction="tableAction"
@@ -240,6 +241,7 @@
         () => {
           const { model } = unref(getProps);
           if (!model) return;
+
           setFieldsValue(model);
         },
         {
@@ -402,7 +404,7 @@
       font-size: 13px;
     }*/
     /*【美化表单】form的字体改小一号*/
-    
+
     .ant-form-explain {
       font-size: 14px;
     }

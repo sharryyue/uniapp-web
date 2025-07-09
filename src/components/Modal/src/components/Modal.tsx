@@ -25,6 +25,7 @@ export default defineComponent({
 
     return () => {
       const propsData = { ...unref(attrs), ...props, onCancel } as Recordable;
+      // console.log('propsData', propsData);
       return <Modal {...propsData}>{extendSlots(slots)}</Modal>;
     };
   },

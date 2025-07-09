@@ -84,9 +84,9 @@
           ...advancedSpanObj,
           ...actionColOptions,
         };
-        
-        
-        
+
+
+
         return actionColOpt;
       });
 

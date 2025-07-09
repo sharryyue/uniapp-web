@@ -219,8 +219,10 @@ export function useDataSource(
     return findRow(dataSourceRef.value);
   }
 
+  // 获取数据 列表
   async function fetch(opt?: FetchParams) {
     const { api, searchInfo, defSort, fetchSetting, beforeFetch, afterFetch, useSearchForm, pagination } = unref(propsRef);
+    console.log('api===', opt)
     if (!api || !isFunction(api)) return;
     try {
       setLoading(true);
@@ -261,6 +263,7 @@ export function useDataSource(
         };
       };
       // update-end--author:liaozhiyang---date:20240227---for：【QQYUN-8316】table查询条件,请求剔除空字符串字段
+      console.log('params', opt?.searchInfo);
       const res = await api(params);
       rawDataSourceRef.value = res;
 

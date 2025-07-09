@@ -111,6 +111,7 @@ export const useModalInner = (callbackFn?: Fn): UseModalInnerReturnType => {
       });
     uidRef.value = uuid;
     modalInstanceRef.value = modalInstance;
+    // 触发<vehicleModal @register="registerModal" @success="reload" />的register事件
     currentInstance?.emit('register', modalInstance, uuid);
   };
 

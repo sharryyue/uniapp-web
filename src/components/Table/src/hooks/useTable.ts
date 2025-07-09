@@ -27,6 +27,7 @@ export function useTable(tableProps?: Props): [
   let stopWatch: WatchStopHandle;
 
   function register(instance: TableActionType, formInstance: UseTableMethod) {
+    // console.log('register', instance, formInstance);
     isProdMode() &&
       onUnmounted(() => {
         tableRef.value = null;
@@ -37,6 +38,8 @@ export function useTable(tableProps?: Props): [
 
     tableRef.value = instance;
     formRef.value = formInstance;
+    // 设置表格属性 instance是table实例方法
+    console.log('register', tableProps)
     tableProps && instance.setProps(getDynamicProps(tableProps));
     loadedRef.value = true;
 
@@ -61,7 +64,7 @@ export function useTable(tableProps?: Props): [
     }
     return table as TableActionType;
   }
-  
+
   function getTableRef(){
     return tableRef;
   }
