@@ -78,6 +78,7 @@ export function useTable(tableProps?: Props): [
       return await getTableInstance().reload(opt);
     },
     setProps: (props: Partial<BasicTableProps>) => {
+      console.log('setProps', props)
       getTableInstance().setProps(props);
     },
     redoHeight: () => {

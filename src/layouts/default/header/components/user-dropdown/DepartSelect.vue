@@ -11,8 +11,8 @@
             <a-avatar style="background-color: #87d068" :size="30"> 租户 </a-avatar>
           </a-tooltip>
         </template>
-        <!--部门下拉内容-->
-        <a-select v-model:value="tenantSelected" placeholder="请选择登录部门" :class="{ 'valid-error': validate_status == 'error' }">
+        <!--租户下拉内容-->
+        <a-select v-model:value="tenantSelected" placeholder="请选择租户" :class="{ 'valid-error': validate_status == 'error' }">
           <template #suffixIcon>
             <Icon icon="ant-design:gold-outline" />
           </template>
@@ -21,8 +21,8 @@
           </template>
         </a-select>
       </a-form-item>
-      <a-form-item v-if="isMultiDepart" :validate-status="validate_status1">
-        <!--label内容-->
+      <!-- <a-form-item v-if="isMultiDepart" :validate-status="validate_status1">
+        label内容
         <template #label>
           <a-tooltip placement="topLeft">
             <template #title>
@@ -31,7 +31,7 @@
             <a-avatar style="background-color: rgb(104, 208, 203)" :size="30"> 部门 </a-avatar>
           </a-tooltip>
         </template>
-        <!--部门下拉内容-->
+        部门下拉内容
         <a-select v-model:value="departSelected" placeholder="请选择登录部门" :class="{ 'valid-error': validate_status1 == 'error' }">
           <template #suffixIcon>
             <Icon icon="ant-design:gold-outline" />
@@ -40,7 +40,7 @@
             <a-select-option :value="depart.orgCode">{{ depart.departName }}</a-select-option>
           </template>
         </a-select>
-      </a-form-item>
+      </a-form-item> -->
     </a-form>
 
     <template #footer>
@@ -79,7 +79,7 @@
     minHeight: 20,
     maxHeight: 20,
   };
-  const currTitle = ref('');
+  const currTitle = ref('切换租户');
 
   const isMultiTenant = ref(false);
   const currentTenantName = ref('');
@@ -102,16 +102,16 @@
     await loadDepartList();
     //加载租户
     await loadTenantList();
-    //标题配置
-    if (unref(isMultiTenant) && unref(isMultiDepart)) {
-      currTitle.value = '切换租户和部门';
-    } else if (unref(isMultiTenant)) {
-      currTitle.value =
-        unref(currentTenantName) && unref(currentTenantName).length > 0 ? `租户切换（当前租户 :${unref(currentTenantName)}）` : props.title;
-    } else if (unref(isMultiDepart)) {
-      currTitle.value =
-        unref(currentDepartName) && unref(currentDepartName).length > 0 ? `部门切换（当前部门 :${unref(currentDepartName)}）` : props.title;
-    }
+    //标题配置 只有租户 无部门
+    // if (unref(isMultiTenant) && unref(isMultiDepart)) {
+    //   currTitle.value = '切换租户和部门';
+    // } else if (unref(isMultiTenant)) {
+    //   currTitle.value =
+    //     unref(currentTenantName) && unref(currentTenantName).length > 0 ? `租户切换（当前租户 :${unref(currentTenantName)}）` : props.title;
+    // } else if (unref(isMultiDepart)) {
+    //   currTitle.value =
+    //     unref(currentDepartName) && unref(currentDepartName).length > 0 ? `部门切换（当前部门 :${unref(currentDepartName)}）` : props.title;
+    // }
     //model显隐
     if (unref(isMultiTenant) || unref(isMultiDepart)) {
       visible.value = true;
@@ -165,7 +165,7 @@
           userStore.setTenant(unref(tenantSelected));
         }
         createMessage.success('切换成功');
-        
+
         //切换租户后要刷新首页
         window.location.reload();
       })
@@ -225,7 +225,7 @@
    *初始化数据
    */
   function departClear() {
-    currTitle.value = '';
+    currTitle.value = '切换租户';
 
     isMultiTenant.value = false;
     currentTenantName.value = '';

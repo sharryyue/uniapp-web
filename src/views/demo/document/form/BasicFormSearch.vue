@@ -82,7 +82,7 @@
     fieldMapToTime: [['joinTime', ['joinTime_begin', 'joinTime_end'], 'YYYY-MM-DD']],
     //注册表单列
     schemas: formSchemas,
-    //是否显示展开收起按钮，默认false
+    //是否显示展开按钮，默认false
     showAdvancedButton: true,
     //超过指定行数折叠，默认3行
     autoAdvancedCol: 3,

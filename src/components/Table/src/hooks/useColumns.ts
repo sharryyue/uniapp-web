@@ -116,18 +116,17 @@ export function useColumns(
 
   const getColumnsRef = computed(() => {
     const columns = cloneDeep(unref(columnsRef));
-    // update-begin--author:liaozhiyang---date:20240724---for：【issues/6908】多语言无刷新切换时，BasicColumn和FormSchema里面的值不能正常切换
+      //多语言无刷新切换时，BasicColumn和FormSchema里面的值不能正常切换
     if (isArray(columns)) {
       columns.forEach((item) => {
         item.title = isFunction(item.title) ? item.title() : item.title;
       });
     }
-    // update-end--author:liaozhiyang---date:20240724---for：【issues/6908】多语言无刷新切换时，BasicColumn和FormSchema里面的值不能正常切换
+
     handleIndexColumn(propsRef, getPaginationRef, columns);
     handleActionColumn(propsRef, columns);
-    // update-begin--author:sunjianlei---date:220230630---for：【QQYUN-5571】自封装选择列，解决数据行选择卡顿问题
+    // 自封装选择列，解决数据行选择卡顿问题
     handleCustomSelectColumn(columns);
-    // update-end--author:sunjianlei---date:220230630---for：【QQYUN-5571】自封装选择列，解决数据行选择卡顿问题
 
     if (!columns) {
       return [];
@@ -293,10 +292,9 @@ export function useColumns(
     if (ignoreAction) {
       columns = columns.filter((item) => item.flag !== ACTION_COLUMN_FLAG);
     }
-    // update-begin--author:sunjianlei---date:220230630---for：【QQYUN-5571】自封装选择列，解决数据行选择卡顿问题
+    // 自封装选择列，解决数据行选择卡顿问题
     // 过滤自定义选择列
     columns = columns.filter((item) => item.key !== CUS_SEL_COLUMN_KEY);
-    // update-enb--author:sunjianlei---date:220230630---for：【QQYUN-5571】自封装选择列，解决数据行选择卡顿问题
 
     if (sort) {
       columns = sortFixedColumn(columns);

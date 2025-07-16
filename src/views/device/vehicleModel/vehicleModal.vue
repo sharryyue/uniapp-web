@@ -13,7 +13,7 @@
     import { BasicModal, useModalInner } from '/@/components/Modal';
     import { BasicForm, useForm } from '/@/components/Form/index';
     import { formSchema } from './vehicle.data';
-    import { saveOrUpdateTenant, getTenantById } from '../device.api';
+    // import { saveOrUpdateTenant, getTenantById } from '../device.api';
     // Emits声明
     const emit = defineEmits(['register', 'success']);
     const isUpdate = ref(true);
@@ -29,34 +29,34 @@
       await resetFields();
       setModalProps({ confirmLoading: false });
       isUpdate.value = !!data?.isUpdate;
-      if (unref(isUpdate)) {
-        // 编辑模式下禁用id字段
-        updateSchema({ field: 'id', dynamicDisabled: true });
-        //获取详情
-        data.record = await getTenantById({ id: data.record.id });
-        //表单赋值
-        await setFieldsValue({
-          ...data.record,
-        });
-      } else {
-        updateSchema({ field: 'id', dynamicDisabled: false });
-      }
+      // if (unref(isUpdate)) {
+      //   // 编辑模式下禁用id字段
+      //   updateSchema({ field: 'id', dynamicDisabled: true });
+      //   //获取详情
+      //   data.record = await getTenantById({ id: data.record.id });
+      //   //表单赋值
+      //   await setFieldsValue({
+      //     ...data.record,
+      //   });
+      // } else {
+      //   updateSchema({ field: 'id', dynamicDisabled: false });
+      // }
     });
     //设置标题
     const title = computed(() => (!unref(isUpdate) ? '新增车型管理' : '编辑车型管理'));
     //表单提交事件
     async function handleSubmit(v) {
-      try {
-        let values = await validate();
-        setModalProps({ confirmLoading: true });
-        //提交表单
-        await saveOrUpdateTenant(values, isUpdate.value);
-        //关闭弹窗
-        closeModal();
-        //刷新列表
-        emit('success');
-      } finally {
-        setModalProps({ confirmLoading: false });
-      }
+      // try {
+      //   let values = await validate();
+      //   setModalProps({ confirmLoading: true });
+      //   //提交表单
+      //   await saveOrUpdateTenant(values, isUpdate.value);
+      //   //关闭弹窗
+      //   closeModal();
+      //   //刷新列表
+      //   emit('success');
+      // } finally {
+      //   setModalProps({ confirmLoading: false });
+      // }
     }
   </script>

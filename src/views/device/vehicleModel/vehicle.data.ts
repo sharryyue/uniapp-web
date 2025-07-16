@@ -6,16 +6,13 @@ export const columns: BasicColumn[] = [
   {
     title: '乘用车品牌',
     dataIndex: 'name',
-    width: 200,
   },
   {
     title: '固定值高16位',
     dataIndex: 'id',
-    width: 180,
   },{
     title: '汽油车低16位',
     dataIndex: 'companyLogo',
-    width: 100,
     customRender: ({ text }) => {
       if(!text){
         return text;
@@ -26,22 +23,19 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'trade_dictText',
     title: '纯电动车低16位',
-    width: 150
   },
   {
     dataIndex: 'companySize_dictText',
     title: '混合动力低16位',
-    width: 100
   },
   {
     dataIndex: 'houseNumber',
     title: '柴油车低16位',
-    width: 100,
   },
-  {
-    dataIndex: 'houseName',
-    title: '氢燃料电池低16位'
-  }
+  // {
+  //   dataIndex: 'houseName',
+  //   title: '氢燃料电池低16位'
+  // }
 ];
 
 export const searchFormSchema: FormSchema[] = [

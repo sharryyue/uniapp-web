@@ -65,8 +65,8 @@ export const basicProps = {
     },
   },
   rulesMessageJoinLabel: propTypes.bool.def(true),
-  // 【jeecg】超过3列自动折叠
-  autoAdvancedCol: propTypes.number.def(3),
+  // 【jeecg】超过3列自动折叠 update-begin--author:yaoyue for 超过2行 暂时定8个，后续再调整
+  autoAdvancedCol: propTypes.number.def(8),
   // update-begin--author:liaozhiyang---date:202401009---for：【issues/7261】表格上方查询项autoAdvancedLine配置没有效果（删除autoAdvancedLine）
   // 超过3行自动折叠
   // autoAdvancedLine: propTypes.number.def(3),
@@ -117,7 +117,7 @@ export const basicProps = {
   labelAlign: propTypes.string,
 
   rowProps: Object as PropType<RowProps>,
-  
+
   // 当表单是查询条件的时候 当表单改变后自动查询，不需要点击查询按钮
   autoSearch: propTypes.bool.def(false),
 };

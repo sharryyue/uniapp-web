@@ -222,7 +222,7 @@ export function useDataSource(
   // 获取数据 列表
   async function fetch(opt?: FetchParams) {
     const { api, searchInfo, defSort, fetchSetting, beforeFetch, afterFetch, useSearchForm, pagination } = unref(propsRef);
-    console.log('api===', opt)
+    console.log('api===', api)
     if (!api || !isFunction(api)) return;
     try {
       setLoading(true);

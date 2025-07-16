@@ -1,14 +1,18 @@
 <template>
     <BasicModal v-bind="$attrs" @register="registerModal" :title="title" @ok="handleSubmit" width="700px">
-      <BasicForm @register="registerForm" />
+      <BasicForm @register="registerForm">
+        <template #code="{ model, field }">
+          222
+        </template>
+      </BasicForm>
     </BasicModal>
   </template>
   <script lang="ts" setup>
     import { ref, computed, unref } from 'vue';
     import { BasicModal, useModalInner } from '/@/components/Modal';
     import { BasicForm, useForm } from '/@/components/Form/index';
-    import { formSchema } from './phone.data';
-    import { saveOrUpdateTenant, getTenantById } from '../device.api';
+    import { formSchema } from './obd.data';
+    // import { saveOrUpdateTenant, getTenantById } from './obd.api';
     // Emits声明
     const emit = defineEmits(['register', 'success']);
     const isUpdate = ref(true);
@@ -28,7 +32,7 @@
         // 编辑模式下禁用id字段
         updateSchema({ field: 'id', dynamicDisabled: true });
         //获取详情
-        data.record = await getTenantById({ id: data.record.id });
+        // data.record = await getTenantById({ id: data.record.id });
         //表单赋值
         await setFieldsValue({
           ...data.record,
@@ -38,14 +42,14 @@
       }
     });
     //设置标题
-    const title = computed(() => (!unref(isUpdate) ? '新增车型管理' : '编辑车型管理'));
+    const title = computed(() => (!unref(isUpdate) ? '新增设备信息' : '编辑设备信息'));
     //表单提交事件
     async function handleSubmit(v) {
       try {
         let values = await validate();
         setModalProps({ confirmLoading: true });
         //提交表单
-        await saveOrUpdateTenant(values, isUpdate.value);
+        // await saveOrUpdateTenant(values, isUpdate.value);
         //关闭弹窗
         closeModal();
         //刷新列表

@@ -73,8 +73,7 @@ export default function ({ advanceState, emit, getProps, getSchema, formModel, d
       itemColSum += xxlWidth;
     }
 
-    let autoAdvancedCol = unref(getProps).autoAdvancedCol ?? 3;
-
+    let autoAdvancedCol = unref(getProps).autoAdvancedCol ?? 8; // 默认8个
     if (isLastAction) {
       advanceState.hideAdvanceBtn = unref(getSchema).length <= autoAdvancedCol;
       // update-begin--author:sunjianlei---date:20211108---for: 注释掉该逻辑，使小于等于2行时，也显示展开收起按钮

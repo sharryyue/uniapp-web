@@ -1,62 +1,64 @@
 import { BasicColumn, FormSchema } from '/@/components/Table';
 import { render } from "/@/utils/common/renderUtils";
-import { rules } from "/@/utils/helper/validator";
+// import { rules } from "/@/utils/helper/validator";
+
+const status =  {
+  1: '未销售',
+  2: '已销售',
+}
 
 export const columns: BasicColumn[] = [
   {
     title: '设备编号',
-    dataIndex: 'name',
+    dataIndex: 'deviceCode',
     width: 200,
   },
   {
     title: '设备名称',
-    dataIndex: 'id',
+    dataIndex: 'deviceName',
     width: 180,
   },
   {
     title: '设备型号',
-    dataIndex: 'id1',
+    dataIndex: 'deviceType',
     width: 180,
+    customRender: ({ text }) => {
+      return render.renderDict(text, 'device_type');
+    },
   },
   {
     title: '规格',
-    dataIndex: 'guige',
+    dataIndex: 'deviceRule',
     width: 180,
   },
   {
     title: '支持协议',
-    dataIndex: 'zhichixieyi',
+    dataIndex: 'protocol',
     width: 180,
   },
   {
     title: '状态',
-    dataIndex: 'companyLogo',
+    dataIndex: 'status',
     width: 100,
     customRender: ({ text }) => {
-      if(!text){
-        return text;
-      }
-      return render.renderImage({text});
+      return status[text];
     },
   }
 ];
 
 export const searchFormSchema: FormSchema[] = [
   {
-    field: 'name',
+    field: 'deviceCode',
     label: '设备编号',
     component: 'Input',
     colProps: { span: 8 },
   },
   {
-    field: 'companySize',
+    field: 'deviceType',
     label: '设备类型',
     component: 'JDictSelectTag',
     componentProps: {
-      options: [
-        { label: '普通用户', value: 1, key: '1' },
-        { label: '上级', value: 2, key: '2' },
-      ],
+      dictCode:'device_type',
     }
   },
   // {
@@ -71,42 +73,43 @@ export const searchFormSchema: FormSchema[] = [
   //   },
   //   colProps: { span: 8 },
   // },
-  // {
-  //   field: 'fieldTime',
-  //   component: 'RangePicker',
-  //   label: '时间字段',
-  //   componentProps: {
-  //     valueType: 'Date',
-  //   },
-  //   colProps: {
-  //     span: 8,
-  //   },
-  // },
 ];
 
 export const formSchema: FormSchema[] = [
   {
-    field: 'name',
+    field: 'deviceCode',
+    label: '设备编号',
+    component: 'Input',
+    ifShow: ({ values }) => {
+      return !!values.id;
+    },
+    slot: 'code',
+  },
+  {
+    field: 'deviceName',
     label: '设备名称',
     component: 'Input',
     required: true,
   },
   {
-    field: 'id',
+    field: 'deviceType',
     label: '设备类型',
     component: 'JDictSelectTag',
+    required: true,
     componentProps: {
-      dictCode:'company_size',
+      dictCode:'device_type',
     }
   },
   {
-    field: 'guige',
+    field: 'deviceRule',
     label: '规格',
+    required: true,
     component: 'Input',
   },
   {
-    field: 'xieyi',
+    field: 'protocol',
     label: '协议',
+    required: true,
     component: 'Input'
   },
   {

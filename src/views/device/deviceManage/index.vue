@@ -1,59 +1,75 @@
 <template>
     <div>
-        <!-- register传出的参数 tableAction -->
-      <BasicTable @register="registerTable" :rowSelection="rowSelection">
+      <!-- register传出的参数 tableAction -->
+      <!-- :rowSelection="rowSelection" -->
+      <BasicTable @register="registerTable">
         <template #tableTitle>
-          <a-button preIcon="ant-design:plus-outlined" type="primary" @click="handleAdd" style="margin-right: 5px">新增</a-button>
-          <a-dropdown v-if="selectedRowKeys.length > 0">
-            <template #overlay>
-              <a-menu>
-                <a-menu-item key="1" @click="batchHandleDelete">
-                  <Icon icon="ant-design:delete-outlined"></Icon>
-                  删除
-                </a-menu-item>
-              </a-menu>
-            </template>
-            <a-button
-              >批量操作
-              <Icon icon="mdi:chevron-down"></Icon>
-            </a-button>
-          </a-dropdown>
+          <!-- <a-button preIcon="ant-design:plus-outlined" type="primary" @click="handleAdd" style="margin-right: 5px">新增</a-button> -->
+          <!-- <a-button>批量解绑</a-button> -->
         </template>
         <template #action="{ record }">
           <TableAction :actions="getActions(record)" />
         </template>
+       <!-- 默认不展示全部 支持api远程搜索 输入搜索 -->
+        <!-- <template #form-tenant="{ model, field }">
+          <ApiSelect
+            :api="api"
+            showSearch
+            v-model:value="model[field]"
+            :filterOption="false"
+            resultField="records"
+            labelField="name"
+            valueField="id"
+            :immediate="false"
+            @search="onSearch"
+            :params="{page: 1, size: 9999, ...searchParams}"
+          />
+        </template> -->
         <template #bodyCell="{ column, text }">
             <template v-if="column.dataIndex === 'name'">
               <a>{{ text }}</a>
           </template>
         </template>
       </BasicTable>
-      <vehicleModal @register="registerModal" @success="reload" />
     </div>
   </template>
-  <script lang="ts" name="system-vehicleModel" setup>
-    import { ref, unref } from 'vue';
+  <script lang="ts" setup>
+    import { computed, ref, unref } from 'vue';
     import { BasicTable, TableAction } from '/@/components/Table';
-    import { useModal } from '/@/components/Modal';
-    import { getTenantList, deleteTenant, batchDeleteTenant, invitationUserJoin } from '../device.api';
+    import { userDeviceList, userDeviceDel } from '../device.api';
     import { columns, searchFormSchema } from './device.data';
-    import vehicleModal from './vehicleModal.vue';
     import { useMessage } from '/@/hooks/web/useMessage';
     import { useListPage } from '/@/hooks/system/useListPage';
+    import {  ApiSelect } from '/@/components/Form/index';
 
-    const { createMessage } = useMessage();
-    const [registerModal, { openModal }] = useModal();
+    const {createMessage} = useMessage();
+    // 默认不展示全部 支持api远程搜索 输入搜索
+    const name = ref<string>('');
+    const searchParams = computed<Recordable>(() => {
+      return {
+        name: name.value,
+      }
+    })
+    // const api = computed<Function | null>(() => {
+    //   return unref(name) ? getTenantList : null ;
+    // });
+     // 搜索
+    const onSearch = (val) => {
+      if (val) {
+        name.value = val;
+      }
+    }
+
 
     // 列表页面公共参数、方法
     const { tableContext } = useListPage({
       designScope: 'vehicle-model',
       tableProps: {
-        title: '车型管理',
-        api: getTenantList,
+        title: '个人用户关联设备',
+        api: userDeviceList,
         columns,
         formConfig: {
           schemas: searchFormSchema,
-          fieldMapToTime: [['fieldTime', ['beginDate', 'endDate'], 'YYYY-MM-DD HH:mm:ss']],
         },
         actionColumn:{
           width: 150,
@@ -69,51 +85,25 @@
     function getActions(record) {
       return [
         {
-          label: '编辑',
-          onClick: handleEdit.bind(null, record),
-        },
-        {
-          label: '删除',
-          popConfirm: {
-            title: '是否确认删除',
-            placement: 'left',
-            confirm: handleDelete.bind(null, record),
+          label: '解绑',
+           popConfirm: {
+            title: '确定解绑吗?',
+            confirm:  handleDel.bind(null, record),
           },
-        },
-      ];
+      }];
     }
 
-    /**
-     * 新增事件
-     */
-    function handleAdd() {
-      openModal(true, {
-        isUpdate: false,
+    // 解绑
+    function handleDel(record) {
+      const { deviceCode,  deviceName } = record;
+      console.log(record)
+      const params = {
+        deviceCode,
+        deviceName
+      };
+      userDeviceDel(params).then(() => {
+        createMessage.success('解绑成功');
+        reload();
       });
     }
-
-    /**
-     * 编辑事件
-     */
-    function handleEdit(record) {
-      openModal(true, {
-        record,
-        isUpdate: true,
-      });
-    }
-
-    /**
-     * 删除事件
-     */
-    async function handleDelete(record) {
-      await deleteTenant({ id: record.id }, handleSuccess);
-    }
-
-    /**
-     * 批量删除事件
-     */
-    async function batchHandleDelete() {
-      await batchDeleteTenant({ ids: selectedRowKeys.value }, handleSuccess);
-    }
-
   </script>

@@ -80,6 +80,7 @@ export function useModal(): UseModalReturnType {
       if (!equal) {
         dataTransfer[id] = toRaw(data);
       }
+      console.log('openModal', dataTransfer)
     },
 
     closeModal: () => {

@@ -138,6 +138,7 @@ export function useCustomSelection(
     () => unref(propsRef)?.rowSelection?.selectedRowKeys,
     (val: string[]) => {
       // 解决selectedRowKeys在页面调用处使用ref失效
+      // console.log('selectedRowKeys', val);
       const value = unref(val);
       if (Array.isArray(value) && !sameArray(value, selectedKeys.value)) {
         setSelectedRowKeys(value);
@@ -553,13 +554,14 @@ export function useCustomSelection(
 
   // 创建选择列
   function handleCustomSelectColumn(columns: BasicColumn[]) {
-    // update-begin--author:liaozhiyang---date:20230919---for：【issues/757】JPopup表格的选择列固定配置不生效
+    // JPopup表格的选择列固定配置不生效 不传rowSelection属性 则自定义创建列了
     const rowSelection = propsRef.value.rowSelection;
     if (!rowSelection) {
       return;
     }
     const isFixedLeft = rowSelection.fixed || columns.some((item) => item.fixed === 'left');
-    // update-begin--author:liaozhiyang---date:20230919---for：【issues/757】JPopup表格的选择列固定配置不生效
+
+
     columns.unshift({
       title: '选择列',
       flag: 'CHECKBOX',

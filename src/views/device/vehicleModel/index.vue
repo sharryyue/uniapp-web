@@ -45,7 +45,7 @@
     import { ref, unref } from 'vue';
     import { BasicTable, TableAction } from '/@/components/Table';
     import { useModal } from '/@/components/Modal';
-    import { getTenantList, deleteTenant, batchDeleteTenant, invitationUserJoin } from '../device.api';
+    import { userDeviceList } from '../device.api';
     import { columns, searchFormSchema } from './vehicle.data';
     import vehicleModal from './vehicleModal.vue';
     import { useMessage } from '/@/hooks/web/useMessage';
@@ -63,7 +63,7 @@
       designScope: 'vehicle-model',
       tableProps: {
         title: '车型管理',
-        api: getTenantList,
+        api: userDeviceList,
         columns,
         formConfig: {
           schemas: searchFormSchema,
@@ -120,14 +120,12 @@
      * 删除事件
      */
     async function handleDelete(record) {
-      await deleteTenant({ id: record.id }, handleSuccess);
     }
 
     /**
      * 批量删除事件
      */
     async function batchHandleDelete() {
-      await batchDeleteTenant({ ids: selectedRowKeys.value }, handleSuccess);
     }
 
   </script>

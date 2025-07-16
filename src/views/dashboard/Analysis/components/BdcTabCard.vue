@@ -68,7 +68,7 @@
   });
   const { getThemeColor } = useRootSetting();
   const interactiveColor = ref();
-  const rankList = [];
+  const rankList: any = [];
   for (let i = 0; i < 7; i++) {
     rankList.push({
       name: '白鹭岛 ' + (i + 1) + ' 号店',
@@ -76,14 +76,14 @@
     });
   }
 
-  const barData = [];
+  const barData: any = [];
   for (let i = 0; i < 12; i += 1) {
     barData.push({
       name: `${i + 1}月`,
       value: Math.floor(Math.random() * 1000) + 200,
     });
   }
-  const barMultiData = [];
+  const barMultiData: any = [];
   for (let j = 0; j < 2; j++) {
     for (let i = 0; i < 12; i += 1) {
       barMultiData.push({

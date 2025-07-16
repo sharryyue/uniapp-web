@@ -78,7 +78,7 @@
         const { allDefaultValues, formModel, schema } = props;
         const { mergeDynamicData } = props.formProps;
         // 这边是formItem的的值 slot拿到的data值
-        console.log('model===')
+        // console.log('model===')
         return {
           field: schema.field,
           model: formModel,
@@ -411,7 +411,7 @@
           ...on,
           ...bindValue,
         };
-        console.log('compAttr', Comp);
+        // console.log('compAttr', Comp);
         if (!renderComponentContent) {
           return <Comp {...compAttr} />;
         }

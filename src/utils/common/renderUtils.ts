@@ -52,7 +52,6 @@ const render = {
     if (obj.length > 0) {
       text = obj[0].text;
     }
-    //【jeecgboot-vue3/issues/903】render.renderDict使用tag渲染报警告问题 #903
     return isEmpty(text) || !renderTag ? h('span', text) : h(Tag, () => text);
   },
   /**
