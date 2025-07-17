@@ -6,7 +6,7 @@
 
   import { useScript } from '/@/hooks/web/useScript';
 
-  const A_MAP_URL = 'https://webapi.amap.com/maps?v=2.0&key=06313eb9c6563b674a8fd789db0692c3';
+  const A_MAP_URL = 'https://webapi.amap.com/maps?v=2.0&key=d6874c7d8796f5981096e880a2d0cee3';
 
   export default defineComponent({
     name: 'AMap',
