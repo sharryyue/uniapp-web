@@ -19,6 +19,24 @@ export const columns: BasicColumn[] = [
   },
 ];
 
+export const searchSchema: FormSchema[] = [
+  {
+    field: 'userName',
+    label: '联系人',
+    component: 'Input',
+  },
+  {
+    field: 'companyName',
+    label: '公司名称',
+    component: 'Input',
+  },
+  {
+    field: 'tel',
+    label: '联系电话',
+    component: 'Input',
+  }
+];
+
 export const tenantColumns: BasicColumn[] = [{
     title: '公司名称',
     dataIndex: 'name',
@@ -55,6 +73,7 @@ export const searchFormSchema: FormSchema[] = [
     label: '设备编号',
     labelWidth: 100,
     component: 'Input',
+    colProps: { xxl: 8 },
   },
   {
     field: 'deviceType',
@@ -63,14 +82,14 @@ export const searchFormSchema: FormSchema[] = [
     labelWidth: 100,
     componentProps: {
       dictCode:'device_type',
-    }
+    },
+    colProps: { xxl: 8 },
   },
-   {
+  {
     field: 'status',
     label: '状态',
     component: 'Input',
     show: false,
-    labelWidth: 100,
     defaultValue: '1'
   }
 ];

@@ -1,8 +1,8 @@
 {
-  "name": "jeecgboot-vue3",
+  "name": "satelcom-web",
   "version": "3.8.0",
   "author": {
-    "name": "北京国炬信息技术有限公司",
+    "name": "南通星讯科技有限公司",
     "email": "jeecgos@163.com",
     "url": "https://www.jeecg.com"
   },
@@ -47,6 +47,7 @@
     "dayjs": "^1.11.13",
     "dom-align": "^1.12.4",
     "echarts": "^5.6.0",
+    "echarts-liquidfill": "^3.1.0",
     "emoji-mart-vue-fast": "^15.0.3",
     "enquire.js": "^2.1.6",
     "event-source-polyfill": "^1.0.31",
@@ -167,14 +168,7 @@
     "vue-eslint-parser": "^9.4.3",
     "vue-tsc": "^1.8.27"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/jeecgboot/JeecgBoot.git"
-  },
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/jeecgboot/JeecgBoot/issues"
-  },
   "homepage": "https://www.jeecg.com",
   "engines": {
     "node": "^18 || >=20"

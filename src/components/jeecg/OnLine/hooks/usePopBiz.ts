@@ -306,9 +306,7 @@ export function usePopBiz(ob, tableRef?) {
         columns.value = [...currColumns];
         initQueryInfo(res.result.data);
       } else {
-        //update-begin-author:taoyan date:20220401 for: VUEN-583【vue3】JeecgBootException: sql黑名单校验不通过,请联系管理员!,前台无提示
         createMessage.warning(res.message);
-        //update-end-author:taoyan date:20220401 for: VUEN-583【vue3】JeecgBootException: sql黑名单校验不通过,请联系管理员!,前台无提示
       }
     });
   }

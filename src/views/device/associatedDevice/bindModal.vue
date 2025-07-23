@@ -173,6 +173,7 @@
     const handleSelectDevice = async () => {
       await saveDevice();
       createMessage.success('添加成功');
+      handleCancel();
       closeDeviceModal();
       reload()
     }

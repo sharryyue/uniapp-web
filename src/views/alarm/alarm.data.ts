@@ -2,8 +2,8 @@ import { BasicColumn, FormSchema } from '/@/components/Table';
 import { render } from "/@/utils/common/renderUtils";
 import { getTenantList } from './alarm.api';
 
-import { defHttp } from '/@/utils/http/axios';
-import { rules } from "/@/utils/helper/validator";
+// import { defHttp } from '/@/utils/http/axios';
+// import { rules } from "/@/utils/helper/validator";
 
 const status =  {
   0: '待处理',
@@ -67,7 +67,6 @@ export const searchFormSchema: FormSchema[] = [
         },
         onSearch: (val, val1) => {
           console.log('search', val);
-
           // fetchOptions(val);
         }
       },
