@@ -58,6 +58,8 @@
   import { getFileAccessHttpUrl } from '/@/utils/common/compUtils';
   import { getRefPromise } from '/@/utils/index';
 
+  import Avatar from '@/assets/images/avatar.png';
+
   type MenuEvent = 'logout' | 'doc' | 'lock' | 'cache' | 'depart';
   const { createMessage } = useMessage();
   export default defineComponent({
@@ -94,7 +96,8 @@
         if (avatar == headerImg) {
           return avatar;
         } else {
-          return getFileAccessHttpUrl(avatar);
+          // return getFileAccessHttpUrl(avatar);
+          return Avatar;
         }
       });
 
@@ -201,17 +204,17 @@
 
   .@{prefix-cls} {
     height: @header-height;
-    padding: 0 0 0 10px;
-    padding-right: 10px;
+    // padding: 0 0 0 10px;
+    // padding-right: 10px;
     overflow: hidden;
     font-size: 12px;
     cursor: pointer;
     align-items: center;
 
     img {
-      width: 24px;
-      height: 24px;
-      margin-right: 12px;
+      width: 36px;
+      height: 36px;
+      // margin-right: 12px;
     }
 
     &__header {
@@ -230,11 +233,12 @@
 
     &--light {
       &:hover {
-        background-color: @header-light-bg-hover-color;
+        // background-color: @header-light-bg-hover-color;
       }
 
       .@{prefix-cls}__name {
         color: @text-color-base;
+        margin-left: 12px;
       }
 
       .@{prefix-cls}__desc {

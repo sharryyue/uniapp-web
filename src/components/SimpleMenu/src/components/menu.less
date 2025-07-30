@@ -15,6 +15,7 @@
     width: 2px;
     background-color: @primary-color;
     content: '';
+    display: none;
   }
 }
 
@@ -182,6 +183,7 @@
         color: @primary-color;
       }
 
+
       .@{menu-prefix-cls}-tooltip {
         width: calc(100% - 0px);
         padding: 12px 0;
@@ -189,6 +191,18 @@
       }
       .@{menu-prefix-cls}-submenu-popup {
         padding: 12px 0;
+      }
+    }
+
+    // 没有子元集 18px
+    .@{menu-prefix-cls}-item {
+      font-size: 16px;
+    }
+    // 子元素 16px
+    .@{menu-prefix-cls}-submenu {
+      font-size: 16px;
+      .@{menu-prefix-cls}-item {
+        font-size: 14px;
       }
     }
 

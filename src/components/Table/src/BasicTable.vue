@@ -20,7 +20,14 @@
     <a-form-item-rest>
       <!-- 【TV360X-377】关联记录必填影响到了table的输入框和页码样式 -->
       <a-form-item>
-        <Table ref="tableElRef" v-bind="getBindValues" :rowClassName="getRowClassName" v-show="getEmptyDataIsShowTable" @resizeColumn="handleResizeColumn" @change="handleTableChange">
+        <Table
+          ref="tableElRef"
+          v-bind="getBindValues"
+          :rowClassName="getRowClassName"
+          v-show="getEmptyDataIsShowTable"
+          @resizeColumn="handleResizeColumn"
+          @change="handleTableChange"
+        >
           <!-- antd的原生插槽直接传递 -->
           <template #[item]="data" v-for="item in slotNamesGroup.native" :key="item">
             <!-- BasicTable使用headerCell全选框出不来 -->
@@ -33,7 +40,7 @@
           </template>
           <template #headerCell="{ column }">
             <!-- 自封装选择列，解决数据行选择卡顿问题 -->
-            <CustomSelectHeader v-if="isCustomSelection(column)" v-bind="selectHeaderProps"/>
+            <CustomSelectHeader v-if="isCustomSelection(column)" v-bind="selectHeaderProps" />
             <HeaderCell v-else :column="column" />
             <!-- 自封装选择列，解决数据行选择卡顿问题 -->
           </template>
@@ -42,7 +49,7 @@
             <!-- antd3 一些警告以及报错(针对表格) -->
             <!-- slotsBak异常报错的问题,增加判断column是否存在 -->
             <template v-if="data.column?.slotsBak?.customRender">
-            <!-- slotsBak异常报错的问题,增加判断column是否存在 -->
+              <!-- slotsBak异常报错的问题,增加判断column是否存在 -->
               <slot :name="data.column.slotsBak.customRender" v-bind="data || {}"></slot>
             </template>
             <template v-else>
@@ -69,7 +76,7 @@
   import { Table } from 'ant-design-vue';
   import { BasicForm, useForm } from '/@/components/Form/index';
   import { PageWrapperFixedHeightKey } from '/@/components/Page/injectionKey';
-  import CustomSelectHeader from './components/CustomSelectHeader.vue'
+  import CustomSelectHeader from './components/CustomSelectHeader.vue';
   import expandIcon from './components/ExpandIcon';
   import HeaderCell from './components/HeaderCell.vue';
   import TableSummary from './components/TableSummary';
@@ -88,7 +95,7 @@
   import { useTableFooter } from './hooks/useTableFooter';
   import { useTableForm } from './hooks/useTableForm';
   import { useDesign } from '/@/hooks/web/useDesign';
-  import { useCustomSelection } from "./hooks/useCustomSelection";
+  import { useCustomSelection } from './hooks/useCustomSelection';
 
   import { omit, pick } from 'lodash-es';
   import { basicProps } from './props';
@@ -169,14 +176,7 @@
         clearSelectedRowKeys,
         deleteSelectRowByKey,
         getExpandIconColumnIndex,
-      } = useCustomSelection(
-        getProps,
-        emit,
-        wrapRef,
-        getPaginationInfo,
-        tableData,
-        childrenColumnName
-      )
+      } = useCustomSelection(getProps, emit, wrapRef, getPaginationInfo, tableData, childrenColumnName);
       // update-end--author:sunjianlei---date:220230630---for：【QQYUN-5571】自封装选择列，解决数据行选择卡顿问题
 
       const {
@@ -219,7 +219,7 @@
         getProps,
         getPaginationInfo,
         // 自封装选择列，解决数据行选择卡顿问题
-        handleCustomSelectColumn,
+        handleCustomSelectColumn
       );
 
       const { getScrollRef, redoHeight } = useTableScroll(getProps, tableElRef, getColumnsRef, getRowSelectionRef, getDataSourceRef, slots);
@@ -291,7 +291,7 @@
         };
         // console.log('propsData1', propsData.title)
         // 自定义选择列，需要去掉原生的
-        delete propsData.rowSelection
+        delete propsData.rowSelection;
         !propsData.isTreeTable && delete propsData.expandIconColumnIndex;
         propsData.expandedRowKeys === null && delete propsData.expandedRowKeys;
         propsData = omit(propsData, ['class', 'onChange']);
@@ -396,14 +396,13 @@
       // update-begin--author:liaozhiyang---date:20231226---for：【issues/945】BasicTable组件设置默认展开不生效
       nextTick(() => {
         getProps.value.defaultExpandAllRows && expandAll();
-      })
+      });
       // update-end--author:sunjianlei---date:20231226---for：【issues/945】BasicTable组件设置默认展开不生效
       // update-begin--author:liaozhiyang---date:20241225---for：【issues/7588】选择后自动刷新表格
       expose({ ...tableAction, handleSearchInfoChange });
       // update-end--author:liaozhiyang---date:20241225---for：【issues/7588】选择后自动刷新表格
 
       emit('register', tableAction, formActions);
-
 
       return {
         tableElRef,
@@ -433,7 +432,7 @@
             setColumns(columns);
           }
           // update-end--author:liaozhiyang---date:20240903---for：【issues/7101】列配置resizable: true时，表尾合计的列宽没有同步改变
-          console.log('col',col);
+          console.log('col', col);
           col.width = w;
         },
         getFormProps: getFormProps as any,
@@ -478,6 +477,27 @@
 
   .@{prefix-cls} {
     max-width: 100%;
+    height: 100%;
+    .ant-table-container {
+      .ant-table-header {
+        th {
+          background: #eef1f9;
+          font-weight: 400;
+          // font-size: 15px;
+          color: #666666;
+        }
+      }
+      .ant-table-body {
+        td {
+          color: #333333;
+          // font-size: 14px;
+        }
+      }
+      .satelcom-basic-table-row__striped td {
+        background: #fcfcfc;
+        z-index: 1;
+      }
+    }
 
     &-row__striped {
       td {
@@ -513,7 +533,7 @@
     //update-end-author:liusq---date:20230517--for: [issues/526]RangePicker 设置预设范围按钮样式问题---
 
     .ant-table-wrapper {
-      padding: 6px;
+      padding: 10px;
       background-color: @component-background;
       border-radius: 2px;
 
@@ -550,7 +570,45 @@
     }
 
     .ant-pagination {
-      margin: 10px 0 0 0;
+      margin: 25px 0 !important;
+      display: flex;
+      align-items: center;
+      &-total-text {
+        font-size: 15px;
+        color: rgba(0, 0, 0, 0.6);
+        margin-right: 8px;
+      }
+      .anticon {
+        color: #666666;
+      }
+      &-item {
+        font-size: 15px;
+        color: #666666;
+        height: 30px !important;
+        line-height: 30px !important;
+      }
+      &-item-active {
+        min-width: 30px !important;
+        height: 30px;
+        font-weight: 400;
+      }
+      &-options {
+        padding-left: 10px;
+        height: 30px;
+        line-height: 30px;
+        .ant-select-selector {
+          height: 30px !important;
+          line-height: 30px !important;
+          display: flex;
+          align-items: center;
+          font-size: 15px;
+        }
+        &-quick-jumper {
+          height: 30px !important;
+          line-height: 30px !important;
+          font-size: 15px;
+        }
+      }
     }
 
     .ant-table-footer {

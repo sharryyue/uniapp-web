@@ -90,7 +90,7 @@ export function useTableScroll(
 
     bodyEl!.style.height = 'unset';
 
-    if (!unref(getCanResize) || ( !tableData || tableData.length === 0)) return;
+    if (!unref(getCanResize) || !tableData || tableData.length === 0) return;
 
     await nextTick();
     //Add a delay to get the correct bottomIncludeBody paginationHeight footerHeight headerHeight
@@ -135,8 +135,8 @@ export function useTableScroll(
 
     let height = bottomIncludeBody - (resizeHeightOffset || 0) - paddingHeight - paginationHeight - footerHeight - headerHeight;
     // update-begin--author:liaozhiyang---date:20240603---for【TV360X-861】列表查询区域不可往上滚动
-    // 10+6(外层边距padding:10 + 内层padding-bottom:6)
-    height -= 16;
+    // 10+6(外层边距padding:10 + 内层padding-bottom:30)
+    height -= 40;
     // update-end--author:liaozhiyang---date:20240603---for：【TV360X-861】列表查询区域不可往上滚动
 
     height = (height < minHeight! ? (minHeight as number) : height) ?? height;

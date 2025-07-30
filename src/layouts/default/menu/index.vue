@@ -12,7 +12,7 @@
   import { ScrollContainer } from '/@/components/Container';
 
   import { useGo } from '/@/hooks/web/usePage';
-  import { useGlobSetting } from "/@/hooks/setting";
+  import { useGlobSetting } from '/@/hooks/setting';
   import { useSplitMenu } from './useLayoutMenu';
   import { openWindow } from '/@/utils';
   import { propTypes } from '/@/utils/propTypes';
@@ -21,6 +21,8 @@
   import { useAppInject } from '/@/hooks/web/useAppInject';
   import { useDesign } from '/@/hooks/web/useDesign';
   import { useLocaleStore } from '/@/store/modules/locale';
+  import { useHeaderSetting } from '/@/hooks/setting/useHeaderSetting';
+  import LayoutTrigger from '../trigger/index.vue';
 
   export default defineComponent({
     name: 'LayoutMenu',
@@ -53,11 +55,12 @@
         getIsSidebarType,
         getSplit,
       } = useMenuSetting();
+      const { getHeaderTheme } = useHeaderSetting();
       const { getShowLogo } = useRootSetting();
 
       const { prefixCls } = useDesign('layout-menu');
 
-      const glob = useGlobSetting()
+      const glob = useGlobSetting();
 
       const { menusRef } = useSplitMenu(toRef(props, 'splitType'));
 
@@ -83,9 +86,8 @@
 
       const getWrapperStyle = computed((): CSSProperties => {
         return {
-          // update-begin--author:liaozhiyang---date:20241216---for：【issues/7548】侧边栏导航模式时会导致下面菜单滚动显示不全
-          height: `calc(100% - ${unref(getIsShowLogo) ? '60px' : '0px'})`,
-          // update-end--author:liaozhiyang---date:20241216---for：【issues/7548】侧边栏导航模式时会导致下面菜单滚动显示不全
+          // height: `calc(100% - ${unref(getIsShowLogo) ? '60px' : '0px'})`,
+          height: `calc(100vh - ${unref(getCollapsed) ? '167px' : '187px'})`,
         };
       });
 
@@ -162,11 +164,27 @@
         );
       }
 
+      // 底部展开收起
+      function renderFooter() {
+        return (
+          <div
+            class={[
+              'layout-menu-footer',
+              unref(getCollapsed) ? 'layout-menu-footer--collapsed' : '',
+              unref(getIsMobile) ? `layout-menu-footer--mobile` : '',
+            ]}
+          >
+            <LayoutTrigger theme={getHeaderTheme} sider={false} />
+          </div>
+        );
+      }
+
       return () => {
         return (
           <>
-            {renderHeader()}
+            {/* {renderHeader()} */}
             {unref(getUseScroll) ? <ScrollContainer style={unref(getWrapperStyle)}>{() => renderMenu()}</ScrollContainer> : renderMenu()}
+            {renderFooter()}
           </>
         );
       };
@@ -202,5 +220,32 @@
         }
       }
     }
+  }
+
+  .layout-menu-footer {
+    background-color: rgba(76, 144, 250, 0.14);
+    height: 50px;
+    display: flex;
+    align-items: center;
+    border-radius: 0 0 20px 20px;
+    cursor: pointer;
+
+    img {
+      margin-left: 40px;
+      width: 21px;
+      height: 18px;
+    }
+  }
+
+  .layout-menu-footer--collapsed {
+    height: 32px;
+    img {
+      width: 15px;
+      height: 13px;
+    }
+  }
+
+  .layout-menu-footer--mobile {
+    display: none;
   }
 </style>

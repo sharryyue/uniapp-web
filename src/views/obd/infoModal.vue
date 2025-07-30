@@ -1,13 +1,13 @@
 <template>
-    <BasicModal v-bind="$attrs" @register="registerModal" :title="title" @ok="handleSubmit" width="700px">
-      <BasicForm @register="registerForm">
-        <template #code="{ model, field }">
-          222
-        </template>
-      </BasicForm>
-    </BasicModal>
-  </template>
-  <script lang="ts" setup>
+  <BasicModal v-bind="$attrs" @register="registerModal" :title="title" @ok="handleSubmit" width="700px">
+    <BasicForm @register="registerForm">
+      <template #code="{ model, field }">
+        222
+      </template>
+    </BasicForm>
+  </BasicModal>
+</template>
+<script lang="ts" setup>
     import { ref, computed, unref } from 'vue';
     import { BasicModal, useModalInner } from '/@/components/Modal';
     import { BasicForm, useForm } from '/@/components/Form/index';

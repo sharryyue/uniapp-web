@@ -49,6 +49,7 @@
         if (!props.enable) {
           return Button;
         }
+
         return h(Popconfirm, bindValues, { default: () => Button });
       };
     },

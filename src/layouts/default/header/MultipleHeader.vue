@@ -1,8 +1,8 @@
 <template>
-  <div :style="getPlaceholderDomStyle" v-if="getIsShowPlaceholderDom"></div>
+  <!-- <div :style="getPlaceholderDomStyle" v-if="getIsShowPlaceholderDom"></div> -->
   <div :style="getWrapStyle" :class="getClass">
     <LayoutHeader v-if="getShowHeader" />
-    <MultipleTabs v-if="getShowTabs" />
+    <!-- <MultipleTabs v-if="getShowTabs" /> -->
   </div>
 </template>
 <script lang="ts">
@@ -11,8 +11,8 @@
   import LayoutHeader from './index.vue';
   import MultipleTabs from '../tabs/index.vue';
 
-  import { useAppStore } from "@/store/modules/app";
-  import { useGlobSetting } from "/@/hooks/setting";
+  import { useAppStore } from '@/store/modules/app';
+  import { useGlobSetting } from '/@/hooks/setting';
   import { useHeaderSetting } from '/@/hooks/setting/useHeaderSetting';
   import { useMenuSetting } from '/@/hooks/setting/useMenuSetting';
   import { useFullContent } from '/@/hooks/web/useFullContent';
@@ -24,7 +24,7 @@
   import { MenuTypeEnum } from '/@/enums/menuEnum';
 
   // update-begin--author:liaozhiyang---date:20240407---for：【QQYUN-8774】网站header区域加高
-  const HEADER_HEIGHT = 60;
+  const HEADER_HEIGHT = 98;
   // update-begin--author:liaozhiyang---date:20240407---for：【【QQYUN-8774】网站header区域加高
 
   // updateBy:sunjianlei---updateDate:2021-09-03---修改tab切换栏样式：更改高度
@@ -39,8 +39,8 @@
       const { setHeaderHeight } = useLayoutHeight();
       const { prefixCls } = useDesign('layout-multiple-header');
 
-      const appStore = useAppStore()
-      const glob = useGlobSetting()
+      const appStore = useAppStore();
+      const glob = useGlobSetting();
 
       const { getCalcContentWidth, getSplit, getMenuType } = useMenuSetting();
       const { getIsMobile } = useAppInject();
@@ -56,7 +56,7 @@
           return false;
         }
         return unref(getShowInsetHeaderRef);
-      })
+      });
 
       const getShowTabs = computed(() => {
         // 控制是否显示多Tabs切换
@@ -73,10 +73,11 @@
       const getWrapStyle = computed((): CSSProperties => {
         const style: CSSProperties = {};
         if (unref(getFixed) && !glob.isQiankunMicro) {
-          style.width = unref(getIsMobile) ? '100%' : unref(getCalcContentWidth);
+          // style.width = unref(getIsMobile) ? '100%' : unref(getCalcContentWidth);
+          style.width = 'calc(100% - 40px)';
         }
         if (unref(getShowFullHeaderRef)) {
-          style.top = `${HEADER_HEIGHT}px`;
+          style.top = `${HEADER_HEIGHT + 30}px`;
         }
         return style;
       });
@@ -99,11 +100,12 @@
 
       const getPlaceholderDomStyle = computed((): CSSProperties => {
         let height = 0;
-        // update-begin--author:liaozhiyang---date:20241216---for：【issues/7561】主题切换为顶部混合模式时，页面顶部内容显示不出来，被遮盖
-        if ((unref(getShowFullHeaderRef) || !unref(getSplit)) && unref(getShowHeader) && !unref(getFullContent) || unref(getMenuType) == MenuTypeEnum.MIX) {
+        if (
+          ((unref(getShowFullHeaderRef) || !unref(getSplit)) && unref(getShowHeader) && !unref(getFullContent)) ||
+          unref(getMenuType) == MenuTypeEnum.MIX
+        ) {
           height += HEADER_HEIGHT;
         }
-        // update-end--author:liaozhiyang---date:20241216---for：【issues/7561】主题切换为顶部混合模式时，页面顶部内容显示不出来，被遮盖
         if (unref(getShowTabs) && !unref(getFullContent)) {
           height += unref(getTabsThemeHeight);
         }
@@ -114,11 +116,15 @@
       });
 
       const getClass = computed(() => {
-        return [prefixCls, `${prefixCls}--${unref(getHeaderTheme)}`, {
-          [`${prefixCls}--fixed`]: unref(getIsFixed),
-          // 【JEECG作为乾坤子应用】
-          [`${prefixCls}--qiankun-micro`]: glob.isQiankunMicro,
-        }];
+        return [
+          prefixCls,
+          `${prefixCls}--${unref(getHeaderTheme)}`,
+          {
+            [`${prefixCls}--fixed`]: unref(getIsFixed),
+            // 【JEECG作为乾坤子应用】
+            [`${prefixCls}--qiankun-micro`]: glob.isQiankunMicro,
+          },
+        ];
       });
 
       return {
@@ -148,7 +154,7 @@
 
     &--fixed {
       position: fixed;
-      top: 0;
+      top: 20px;
       z-index: @multiple-tab-fixed-z-index;
       width: 100%;
     }
@@ -157,6 +163,5 @@
     &--qiankun-micro {
       position: absolute;
     }
-
   }
 </style>

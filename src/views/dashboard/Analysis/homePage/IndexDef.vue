@@ -7,6 +7,9 @@
       <VisitSource class="md:w-1/3 !md:mx-4 !md:my-0 !my-4 w-full" :loading="loading" />
       <SalesProductPie class="md:w-1/3 w-full" :loading="loading" />
     </div>
+    <div style="width: 33%">
+      <threeBar class="enter-y" :loading="loading" />
+    </div>
   </div>
 </template>
 <script lang="ts" setup>
@@ -16,6 +19,7 @@
   import VisitSource from '../components/VisitSource.vue';
   import VisitRadar from '../components/VisitRadar.vue';
   import SalesProductPie from '../components/SalesProductPie.vue';
+  import threeBar from '../components/3dBar.vue';
 
   const loading = ref(true);
 

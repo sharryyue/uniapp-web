@@ -83,8 +83,8 @@
             borderRadius: 4,
             sizeStep: 4,
             sizeUnit: 4,
-            colorWarning: '#EFBD47',
-            colorError: '#ED6F6F',
+            colorWarning: '#EE8A10',
+            colorError: '#F13A3A',
             fontFamily:
               '-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica Neue,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol',
           },
@@ -99,7 +99,6 @@
     appStore.getProjectConfig?.themeColor && changeTheme(appStore.getProjectConfig.themeColor);
   }, 300);
   // update-end--author:liaozhiyang---date:20231218---for：【QQYUN-6366】升级到antd4.x
-
 </script>
 <style lang="less">
   // update-begin--author:liaozhiyang---date:20230803---for：【QQYUN-5839】windi会影响到html2canvas绘制的图片样式

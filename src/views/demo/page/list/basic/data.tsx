@@ -8,7 +8,7 @@ export const cardList = (() => {
       datetime: '2020-11-26 17:39',
       extra: '编辑',
       icon: 'logos:vue',
-      color: '#1890ff',
+      color: '#4C90FA',
       author: 'Jeecg',
       percent: 20 * (i + 1),
     });

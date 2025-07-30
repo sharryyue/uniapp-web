@@ -62,7 +62,7 @@
     margin-top: 10px;
     margin-right: 30px;
     font-weight: normal;
-    color: #1890ff;
+    color: #4c90fa;
     cursor: pointer;
   }
 </style>

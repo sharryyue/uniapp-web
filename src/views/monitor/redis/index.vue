@@ -79,7 +79,7 @@
           color: '#74bcff',
         },
         lineStyle: {
-          color: '#1890ff',
+          color: '#4C90FA',
           width: 10,
           type: 'solid',
         },

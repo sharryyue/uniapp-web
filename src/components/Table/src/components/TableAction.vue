@@ -233,7 +233,17 @@
         return (table as any)?.wrapRef?.value ?? document.body;
       };
       // update-end--author:liaozhiyang---date:20240814---for：【issues/7028】表格全屏后操作列中的下拉菜单和气泡确认框不显示
-      return { prefixCls, getActions, getDropdownList, getDropdownSlotList, getAlign, onCellClick, getTooltip, dropdownCls, dropdownGetPopupContainer };
+      return {
+        prefixCls,
+        getActions,
+        getDropdownList,
+        getDropdownSlotList,
+        getAlign,
+        onCellClick,
+        getTooltip,
+        dropdownCls,
+        dropdownGetPopupContainer,
+      };
     },
   });
 </script>
@@ -303,11 +313,19 @@
     }
     // update-begin--author:liaozhiyang---date:20240407---for：【QQYUN-8762】调整table操作栏ant-dropdown样式
     &-dropdown {
-      .ant-dropdown-menu .ant-dropdown-menu-item-divider {
+      background: #ffffff;
+      box-shadow: 0px 4px 10px 0px rgba(102, 138, 247, 0.11);
+      border-radius: 10px;
+      border: 1px solid rgba(90, 125, 252, 0.23);
+      overflow: hidden;
+      .ant-dropdown-menu-item-divider {
+        display: none;
+      }
+      .ant-dropdown-menu {
         margin: 2px 0;
       }
       .ant-dropdown-menu .ant-dropdown-menu-item {
-        padding: 3px 8px;
+        padding: 10px 20px;
         font-size: 13.6px;
       }
       .dropdown-event-area {

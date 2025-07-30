@@ -7,7 +7,8 @@ export const darkMode = ThemeEnum.LIGHT;
 // app theme preset color
 export const APP_PRESET_COLOR_LIST: string[] = [
   '#0960bd',
-  '#1890ff',
+  // '#1890ff',
+  '#4C90FA',
   '#009688',
   '#536dfe',
   '#ff5c93',

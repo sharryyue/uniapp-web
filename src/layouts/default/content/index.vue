@@ -1,5 +1,6 @@
 <template>
   <div :class="[prefixCls, getLayoutContentMode]" v-loading="getOpenPageLoading && getPageLoading">
+    <MultipleTabs v-if="getShowTabs" />
     <PageLayout />
     <!-- update-begin-author:zyf date:20211129 for:qiankun 挂载子应用盒子 -->
     <div id="content" class="app-view-box" v-if="openQianKun == 'true'"></div>
@@ -7,7 +8,7 @@
   </div>
 </template>
 <script lang="ts">
-  import { defineComponent, onMounted } from 'vue';
+  import { defineComponent, onMounted, computed, unref } from 'vue';
   import PageLayout from '/@/layouts/page/index.vue';
   import { useDesign } from '/@/hooks/web/useDesign';
   import { useRootSetting } from '/@/hooks/setting/useRootSetting';
@@ -15,16 +16,33 @@
   import { useContentViewHeight } from './useContentViewHeight';
   // import registerApps from '/@/qiankun';
   import { useGlobSetting } from '/@/hooks/setting';
+  import MultipleTabs from '../tabs/index.vue';
+  import { useAppStore } from '@/store/modules/app';
+  import { useMultipleTabSetting } from '/@/hooks/setting/useMultipleTabSetting';
+  import { useFullContent } from '/@/hooks/web/useFullContent';
+
   export default defineComponent({
     name: 'LayoutContent',
-    components: { PageLayout },
+    components: { PageLayout, MultipleTabs },
     setup() {
       const { prefixCls } = useDesign('layout-content');
       const { getOpenPageLoading } = useTransitionSetting();
       const { getLayoutContentMode, getPageLoading } = useRootSetting();
+      const { getShowMultipleTab } = useMultipleTabSetting();
+      const { getFullContent } = useFullContent();
+
+      const appStore = useAppStore();
+
       const globSetting = useGlobSetting();
       const openQianKun = globSetting.openQianKun;
       useContentViewHeight();
+      const getShowTabs = computed(() => {
+        // 控制是否显示多Tabs切换
+        if (appStore.getLayoutHideMultiTabs) {
+          return false;
+        }
+        return unref(getShowMultipleTab) && !unref(getFullContent);
+      });
       onMounted(() => {
         // //注册openQianKun
         // if (openQianKun == 'true') {
@@ -40,6 +58,7 @@
         getOpenPageLoading,
         getLayoutContentMode,
         getPageLoading,
+        getShowTabs,
       };
     },
   });
@@ -51,7 +70,13 @@
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
-
+    background-color: #fff !important;
+    margin-top: 19px;
+    border-radius: 20px;
+    // > div:nth-child(2) {
+    //   height: calc(100% - 50px) !important;
+    // }
+    // margin-left: 20px;
     &.fixed {
       width: 1200px;
       margin: 0 auto;

@@ -38,12 +38,14 @@ export function generateModifyVars() {
     'info-color': primary,
     'processing-color': primary,
     'success-color': '#55D187', //  Success color
-    'error-color': '#ED6F6F', //  False color
-    'warning-color': '#EFBD47', //   Warning color
+    'error-color': '#F13A3A', //  False color
+    'danger-color': '#F13A3A', //  Error color
+    'warning-color': '#EE8A10', //   Warning color
     //'border-color-base': '#EEEEEE',
     'font-size-base': '14px', //  Main font size
     'border-radius-base': '2px', //  Component/float fillet
     'link-color': primary, //   Link color
     'app-content-background': '#fafafa', //   Link color
+    'border-color-base': '#D0D2D3', //   Link color
   };
 }

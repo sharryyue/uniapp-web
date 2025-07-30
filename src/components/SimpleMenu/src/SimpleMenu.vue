@@ -133,7 +133,7 @@
         if (isUrl(key)) {
           // update-begin--author:sunjianlei---date:20220408---for: 【VUEN-656】配置外部网址打不开，原因是带了#号，需要替换一下
           let url = key.replace(URL_HASH_TAB, '#');
-          window.open(url)
+          window.open(url);
           //openWindow(url);
           // update-begin--author:sunjianlei---date:20220408---for: 【VUEN-656】配置外部网址打不开，原因是带了#号，需要替换一下
           return;
@@ -177,7 +177,7 @@
           }
         }
         return '';
-      }
+      };
 
       return {
         prefixCls,
@@ -192,4 +192,26 @@
 </script>
 <style lang="less">
   @import './index.less';
+  @prefix-cls: ~'@{namespace}-simple-menu';
+
+  .@{prefix-cls} {
+    padding: 16px 10px;
+    // margin-right: 20px;
+    // .@{namespace}-menu-submenu {
+    //   padding: 0 17px;
+    // }
+  }
+
+  .app-iconify.anticon {
+    font-size: 18px !important;
+  }
+
+  .@{namespace}-menu-light.@{namespace}-menu-vertical.@{namespace}-menu-collapse > li.@{namespace}-menu-item-active::before,
+  .@{namespace}-menu-light.@{namespace}-menu-vertical.@{namespace}-menu-collapse .@{namespace}-menu-submenu-active::before {
+    left: -17px;
+  }
+
+  .@{namespace}-menu-submenu-popup {
+    background-color: #fff !important;
+  }
 </style>

@@ -22,7 +22,8 @@ html[data-theme='light'] {
 }
 
 .@{prefix-cls-theme-card} {
-  @tabHeight: calc(@multiple-card-height - 10px);
+  // @tabHeight: calc(@multiple-card-height - 10px);
+  @tabHeight: calc(@multiple-card-height - 4px);
 
   z-index: 10;
   height: @multiple-card-height;
@@ -45,7 +46,7 @@ html[data-theme='light'] {
 
       .ant-tabs-nav-wrap {
         height: @tabHeight;
-        margin-top: 4px;
+        // margin-top: 4px;
         padding-top: 0;
       }
 

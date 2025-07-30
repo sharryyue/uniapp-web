@@ -30,8 +30,8 @@
 
   import { MenuModeEnum, MenuSplitTyeEnum } from '/@/enums/menuEnum';
 
-  import { useAppStore } from "@/store/modules/app";
-  import { useGlobSetting } from "/@/hooks/setting";
+  import { useAppStore } from '@/store/modules/app';
+  import { useGlobSetting } from '/@/hooks/setting';
   import { useMenuSetting } from '/@/hooks/setting/useMenuSetting';
   import { useTrigger, useDragLine, useSiderEvent } from './useLayoutSider';
   import { useAppInject } from '/@/hooks/web/useAppInject';
@@ -51,8 +51,8 @@
 
       const { prefixCls } = useDesign('layout-sideBar');
 
-      const glob = useGlobSetting()
-      const appStore = useAppStore()
+      const glob = useGlobSetting();
+      const appStore = useAppStore();
 
       const { getIsMobile } = useAppInject();
 
@@ -84,6 +84,7 @@
           {
             [`${prefixCls}--fixed`]: unref(getMenuFixed),
             [`${prefixCls}--mix`]: unref(getIsMixMode) && !unref(getIsMobile),
+            [`${prefixCls}--mobile`]: unref(getIsMobile),
             // 【JEECG作为乾坤子应用】
             [`${prefixCls}--qiankun-micro`]: glob.isQiankunMicro,
           },
@@ -99,6 +100,7 @@
           maxWidth: width,
           minWidth: width,
           transition: 'all 0.2s',
+          marginRight: '20px',
         };
       });
 
@@ -135,10 +137,18 @@
 
   .@{prefix-cls} {
     z-index: @layout-sider-fixed-z-index;
+    border-radius: 20px;
+    overflow: hidden;
 
     &--fixed {
       position: fixed !important;
-      top: 0;
+      top: 116px;
+      left: 20px;
+      height: calc(100% - 137px);
+    }
+
+    &--mobile {
+      top: 50px;
       left: 0;
       height: 100%;
     }

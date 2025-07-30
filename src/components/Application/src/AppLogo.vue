@@ -1,12 +1,8 @@
-<!--
- * @Author: Jeecg
- * @Description: logo component
--->
 <template>
   <div class="anticon" :class="getAppLogoClass" @click="goHome">
-    <img src="../../../assets/images/logo.png" />
+    <img src="../../../assets/images/logo.png" style="width: 40px; height: 36px" />
     <div class="ml-2 truncate md:opacity-100" :class="getTitleClass" v-show="showTitle">
-      {{ shortTitle }}
+      <img src="../../../assets/images/logo-title.png" style="width: 126px; height: 21px; margin-left: 10px" />
     </div>
   </div>
 </template>
@@ -38,7 +34,7 @@
   const { getCollapsedShowTitle } = useMenuSetting();
   const userStore = useUserStore();
   const { title, shortTitle } = useGlobSetting();
-  
+
   const go = useGo();
 
   const getAppLogoClass = computed(() => [prefixCls, props.theme, { 'collapsed-show-title': unref(getCollapsedShowTitle) }]);
@@ -60,12 +56,13 @@
   .@{prefix-cls} {
     display: flex;
     align-items: center;
-    padding-left: 7px;
+    // padding-left: 7px;
     cursor: pointer;
     transition: all 0.2s ease;
     //左侧菜单模式和左侧菜单混合模式加渐变背景色
-    &.jeecg-layout-mix-sider-logo,&.jeecg-layout-menu-logo{
-      background:@sider-logo-bg-color;
+    &.jeecg-layout-mix-sider-logo,
+    &.jeecg-layout-menu-logo {
+      background: @sider-logo-bg-color;
     }
     // &.light {
     //   border-bottom: 1px solid @border-color-base;

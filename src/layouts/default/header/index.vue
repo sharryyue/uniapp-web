@@ -2,16 +2,19 @@
   <Header :class="getHeaderClass">
     <!-- left start -->
     <div :class="`${prefixCls}-left`">
-      <!-- logo -->
-      <AppLogo v-if="getShowHeaderLogo || getIsMobile" :class="`${prefixCls}-logo`" :theme="getHeaderTheme" :style="getLogoWidth" />
-      <LayoutTrigger
-        v-if="(getShowContent && getShowHeaderTrigger && !getSplit && !getIsMixSidebar) || getIsMobile"
-        :theme="getHeaderTheme"
-        :sider="false"
-      />
-      <LayoutBreadcrumb v-if="getShowContent && getShowBread" :theme="getHeaderTheme" />
+      <!-- logo 一直显示 -->
+      <AppLogo :class="`${prefixCls}-logo`" :theme="getHeaderTheme" :style="getLogoWidth" />
+      <!-- 框架ui重构 挪地方了 -->
+      <!-- v-if="(getShowContent && getShowHeaderTrigger && !getSplit && !getIsMixSidebar) || getIsMobile" -->
+      <LayoutTrigger v-if="getIsMobile" :theme="getHeaderTheme" :sider="false" />
+      <!-- <LayoutBreadcrumb v-if="getShowContent && getShowBread" :theme="getHeaderTheme" /> -->
       <!-- 欢迎语 -->
-      <span v-if="getShowContent && getShowBreadTitle && !getIsMobile" :class="[prefixCls, `${prefixCls}--${getHeaderTheme}`,'headerIntroductionClass']"> {{t('layout.header.welcomeIn')}} {{ title }} </span>
+      <span
+        v-if="getShowContent && getShowBreadTitle && !getIsMobile"
+        :class="[prefixCls, `${prefixCls}--${getHeaderTheme}`, 'headerIntroductionClass']"
+      >
+        {{ t('layout.header.welcomeIn') }} {{ title }}
+      </span>
     </div>
     <!-- left end -->
 
@@ -23,21 +26,23 @@
 
     <!-- action  -->
     <div :class="`${prefixCls}-action`">
-      <AppSearch :class="`${prefixCls}-action__item `" v-if="getShowSearch" />
+      <!-- <AppSearch :class="`${prefixCls}-action__item `" v-if="getShowSearch" /> -->
 
-      <ErrorAction v-if="getUseErrorHandle" :class="`${prefixCls}-action__item error-action`" />
+      <!-- <ErrorAction v-if="getUseErrorHandle" :class="`${prefixCls}-action__item error-action`" /> -->
 
-      <Notify v-if="getShowNotice" :class="`${prefixCls}-action__item notify-item`" />
+      <Notify v-if="getShowNotice" :class="`${prefixCls}-action__item notify-item a`" />
 
-      <FullScreen v-if="getShowFullScreen" :class="`${prefixCls}-action__item fullscreen-item`" />
+      <!-- <FullScreen v-if="getShowFullScreen" :class="`${prefixCls}-action__item fullscreen-item`" /> -->
 
-      <LockScreen v-if="getUseLockPage" />
+      <!-- <LockScreen v-if="getUseLockPage" /> -->
 
       <AppLocalePicker v-if="getShowLocalePicker" :reload="true" :showText="false" :class="`${prefixCls}-action__item`" />
 
       <UserDropDown :theme="getHeaderTheme" />
 
-      <SettingDrawer v-if="getShowSetting" :class="`${prefixCls}-action__item`" />
+      <!-- 退出登录 -->
+      <!-- <img src="@/assets/images/logout.png" alt="" style="width: 36px; height: 36px; cursor: pointer" @click="logout" /> -->
+      <!-- <SettingDrawer v-if="getShowSetting" :class="`${prefixCls}-action__item`" /> -->
       <!-- ai助手
       <Aide></Aide> -->
     </div>
@@ -74,7 +79,7 @@
   import LoginSelect from '/@/views/sys/login/LoginSelect.vue';
   import { useUserStore } from '/@/store/modules/user';
   import { useI18n } from '/@/hooks/web/useI18n';
-  import Aide from "@/views/dashboard/ai/components/aide/index.vue"
+  import Aide from '@/views/dashboard/ai/components/aide/index.vue';
   const { t } = useI18n();
 
   export default defineComponent({
@@ -96,7 +101,7 @@
       SettingDrawer: createAsyncComponent(() => import('/@/layouts/default/setting/index.vue'), {
         loading: true,
       }),
-      Aide
+      Aide,
     },
     props: {
       fixed: propTypes.bool,
@@ -184,6 +189,11 @@
         console.log('成功。。。。。');
       }
 
+      // 退出登录
+      function logout() {
+        userStore.confirmLoginOut();
+      }
+
       onMounted(() => {
         showLoginSelect();
       });
@@ -212,10 +222,11 @@
         getShowSetting,
         getShowSearch,
         getUseLockPage,
+        logout,
         loginSelectOk,
         loginSelectRef,
         title,
-        t
+        t,
       };
     },
   });
@@ -225,22 +236,25 @@
   //update-begin---author:scott ---date:2022-09-30  for：默认隐藏顶部菜单面包屑-----------
   //顶部欢迎语展示样式
   @prefix-cls: ~'@{namespace}-layout-header';
-  
+
   .ant-layout .@{prefix-cls} {
     display: flex;
-    padding: 0 8px;
+    padding: 0 28px 0 26px;
     // update-begin--author:liaozhiyang---date:20240407---for：【QQYUN-8762】顶栏高度
     height: @header-height;
     // update-end--author:liaozhiyang---date:20240407---for：【QQYUN-8762】顶栏高度
     align-items: center;
-    
+    border-radius: 20px;
+    background: url(../../../assets/images/top-header.jpg) no-repeat !important;
+    background-size: 100% 100% !important;
+
     .headerIntroductionClass {
       margin-right: 4px;
       margin-bottom: 2px;
       border-bottom: 0px;
       border-left: 0px;
     }
-    
+
     &--light {
       .headerIntroductionClass {
         color: #000;
@@ -251,10 +265,18 @@
       .headerIntroductionClass {
         color: rgba(255, 255, 255, 1);
       }
-      .anticon, .truncate {
+      .anticon,
+      .truncate {
         color: rgba(255, 255, 255, 1);
       }
     }
     //update-end---author:scott ---date::2022-09-30  for：默认隐藏顶部菜单面包屑--------------
+  }
+
+  @prefix-action: ~'@{namespace}-layout-header-action';
+  .@{prefix-action} {
+    &__item {
+      padding-right: 10px;
+    }
   }
 </style>

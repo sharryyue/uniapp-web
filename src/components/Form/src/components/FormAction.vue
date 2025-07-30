@@ -8,7 +8,7 @@
         </Button>
 
         <slot name="resetBefore"></slot>
-        <Button type="default" class="mr-2" v-bind="getResetBtnOptions" @click="resetAction" v-if="showResetButton">
+        <Button type="primary" ghost class="mr-2" v-bind="getResetBtnOptions" @click="resetAction" v-if="showResetButton">
           {{ getResetBtnOptions.text }}
         </Button>
 
@@ -83,8 +83,6 @@
           ...actionColOptions,
         };
 
-
-
         return actionColOpt;
       });
 
@@ -134,6 +132,10 @@
       .ant-btn-link {
         padding-left: 0;
       }
+    }
+    :deep(button) {
+      display: flex;
+      align-items: center;
     }
   }
   // update-end--author:liaozhiyang---date:20240617---for：【TV360X-999】在1753px宽度下 流程设计页面查询的展开换行了

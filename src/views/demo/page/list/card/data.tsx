@@ -4,7 +4,7 @@ export const cardList = (() => {
     result.push({
       title: 'Jeecg Admin',
       icon: 'logos:vue',
-      color: '#1890ff',
+      color: '#4C90FA',
       active: '100',
       new: '1,799',
       download: 'bx:bx-download',

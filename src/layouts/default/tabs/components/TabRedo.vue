@@ -1,6 +1,8 @@
 <template>
   <span :class="`${prefixCls}__extra-redo`" @click="handleRedo">
-    <SvgIcon name="reload-01"></SvgIcon>
+    <!-- <SvgIcon name="reload-01"></SvgIcon> -->
+    <img src="/src/assets/images/refresh.png" />
+    <span class="ml-1">刷新</span>
   </span>
 </template>
 <script lang="ts">
@@ -30,3 +32,23 @@
     },
   });
 </script>
+<style lang="less" scoped>
+  @prefix-cls: ~'@{namespace}-multiple-tabs-content';
+
+  .@{prefix-cls}__extra-redo {
+    border-left: none !important;
+    display: flex !important;
+    align-items: center;
+    width: auto !important;
+    padding-right: 18px;
+    img {
+      width: 15px;
+      height: 15px;
+      margin-right: 7px;
+    }
+    span {
+      font-size: 14px;
+      color: #666666;
+    }
+  }
+</style>

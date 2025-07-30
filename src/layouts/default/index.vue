@@ -2,14 +2,18 @@
   <Layout :class="prefixCls" v-bind="lockEvents">
     <LayoutFeatures />
     <LayoutHeader fixed v-if="getShowFullHeaderRef" />
-    <Layout :class="[layoutClass]">
-      <LayoutSideBar v-if="getShowSidebar || getIsMobile" />
-      <Layout :class="`${prefixCls}-main`">
+    <div class="main-layout">
+      <div class="main-layout-header">
         <LayoutMultipleHeader />
-        <LayoutContent />
-        <LayoutFooter />
+      </div>
+      <Layout :class="[layoutClass]" style="flex: 1; background-color: #f2f6fc">
+        <LayoutSideBar v-if="getShowSidebar || getIsMobile" />
+        <Layout :class="`${prefixCls}-main`" style="background-color: #f2f6fc">
+          <LayoutContent />
+          <LayoutFooter />
+        </Layout>
       </Layout>
-    </Layout>
+    </div>
   </Layout>
 </template>
 
@@ -73,15 +77,29 @@
 <style lang="less">
   @prefix-cls: ~'@{namespace}-default-layout';
 
+  .main-layout {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    &-header {
+      height: @header-height;
+    }
+  }
+
   .@{prefix-cls} {
     display: flex;
     width: 100%;
-    min-height: 100%;
+    // min-height: 100%;
+    height: 100%;
     background-color: @content-bg;
     flex-direction: column;
+    // padding: 30px 28px 23px 29px;
+    padding: 20px;
 
     > .ant-layout {
-      min-height: 100%;
+      height: 100%;
+      // min-height: 100%;
     }
 
     &-main {

@@ -103,7 +103,7 @@ export const applicationList = (() => {
     result.push({
       title: 'Jeecg Admin',
       icon: 'emojione-monotone:letter-a',
-      color: '#1890ff',
+      color: '#4C90FA',
       active: '100',
       new: '1,799',
       download: 'bx:bx-download',

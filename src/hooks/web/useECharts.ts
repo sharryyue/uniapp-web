@@ -1,4 +1,4 @@
-import type { EChartsOption } from 'echarts';
+import type { EChartsOption, RegisteredSeriesOption } from 'echarts';
 import type { Ref } from 'vue';
 import { useTimeoutFn } from '/@/hooks/core/useTimeout';
 import { tryOnUnmounted } from '@vueuse/core';
@@ -8,30 +8,51 @@ import { useEventListener } from '/@/hooks/event/useEventListener';
 import { useBreakpoint } from '/@/hooks/event/useBreakpoint';
 import echarts from '/@/utils/lib/echarts';
 import { useRootSetting } from '/@/hooks/setting/useRootSetting';
+import 'echarts-liquidfill'; // 水球图
+import 'echarts-gl'; // 3D图
 
-export function useECharts(elRef: Ref<HTMLDivElement>, theme: 'light' | 'dark' | 'default' = 'default') {
-  console.log("---useECharts---初始化加载---")
+// 兼容水球图、3D图
+interface SeriesOptionType extends RegisteredSeriesOption {
+  liquidfill: {
+    [key: string]: any;
+  };
+  surface: {
+    [key: string]: any;
+  };
+}
+declare type Values<T> = T[keyof T];
+declare type SeriesOption$1 = Values<SeriesOptionType>;
+
+interface EChartsTypeOption extends EChartsOption {
+  series?: SeriesOption$1 | SeriesOption$1[];
+}
+
+// console.log(EChartsTypeOption)
+export function useECharts(elRef: Ref<HTMLDivElement>, theme: 'light' | 'dark' | 'default' = 'default', render: 'canvas' | 'svg' = 'canvas') {
+  console.log('---useECharts---初始化加载---');
 
   const { getDarkMode: getSysDarkMode } = useRootSetting();
+
+  const renderer = render; // 渲染方式
 
   const getDarkMode = computed(() => {
     return theme === 'default' ? getSysDarkMode.value : theme;
   });
   let chartInstance: echarts.ECharts | null = null;
   let resizeFn: Fn = resize;
-  const cacheOptions = ref({}) as Ref<EChartsOption>;
+  const cacheOptions = ref({}) as Ref<EChartsTypeOption>;
   let removeResizeFn: Fn = () => {};
 
   resizeFn = useDebounceFn(resize, 200);
 
   const getOptions = computed(() => {
     if (getDarkMode.value !== 'dark') {
-      return cacheOptions.value as EChartsOption;
+      return cacheOptions.value as EChartsTypeOption;
     }
     return {
       backgroundColor: 'transparent',
       ...cacheOptions.value,
-    } as EChartsOption;
+    } as EChartsTypeOption;
   });
 
   function initCharts(t = theme) {
@@ -39,8 +60,8 @@ export function useECharts(elRef: Ref<HTMLDivElement>, theme: 'light' | 'dark' |
     if (!el || !unref(el)) {
       return;
     }
-
-    chartInstance = echarts.init(el, t);
+    // window.devicePixelRatio = 2;
+    chartInstance = echarts.init(el, t, { renderer });
     const { removeEvent } = useEventListener({
       el: window,
       name: 'resize',
@@ -55,8 +76,9 @@ export function useECharts(elRef: Ref<HTMLDivElement>, theme: 'light' | 'dark' |
     }
   }
 
-  function setOptions(options: EChartsOption, clear = true) {
+  function setOptions(options: EChartsTypeOption, clear = true) {
     cacheOptions.value = options;
+    console.log('setOptions', options);
     if (unref(elRef)?.offsetHeight === 0) {
       useTimeoutFn(() => {
         setOptions(unref(getOptions));
@@ -72,7 +94,7 @@ export function useECharts(elRef: Ref<HTMLDivElement>, theme: 'light' | 'dark' |
         }
         clear && chartInstance?.clear();
 
-        chartInstance?.setOption(unref(getOptions));
+        chartInstance?.setOption(unref(getOptions), true);
       }, 30);
     });
   }

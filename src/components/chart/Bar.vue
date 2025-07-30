@@ -27,7 +27,7 @@
       // update-begin--author:liaozhiyang---date:20240407---for：【QQYUN-8762】首页默认及echars颜色调整
       seriesColor: {
         type: String,
-        default: '#1890ff',
+        default: '#4C90FA',
       },
       // update-end--author:liaozhiyang---date:20240407---for：【QQYUN-8762】首页默认及echars颜色调整
     },

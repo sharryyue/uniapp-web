@@ -13,7 +13,7 @@
           </a-tooltip>
         </template>
         <template #extra v-if="validate_status == 'error'">
-          <span style="color: #ed6f6f">请选择登录租户</span>
+          <span style="color: #f13a3a">请选择登录租户</span>
         </template>
         <!--租户下拉内容-->
         <a-select
@@ -39,7 +39,7 @@
           </a-tooltip>
         </template>
         <template #extra v-if="validate_status1 == 'error'">
-          <span style="color: #ed6f6f">请选择登录部门</span>
+          <span style="color: #f13a3a">请选择登录部门</span>
         </template>
         <!--部门下拉内容-->
         <a-select
@@ -138,11 +138,11 @@
        */
       function bizDepart(loginResult) {
         //如果登录接口返回了用户上次登录租户ID，则不需要重新选择
-        if(loginResult.userInfo?.orgCode && loginResult.userInfo?.orgCode!==''){
+        if (loginResult.userInfo?.orgCode && loginResult.userInfo?.orgCode !== '') {
           isMultiDepart.value = false;
           return;
         }
-        
+
         let multi_depart = loginResult.multi_depart;
         //0:无部门 1:一个部门 2:多个部门
         if (multi_depart == 0) {
@@ -165,11 +165,11 @@
        */
       function bizTenantList(loginResult) {
         //如果登录接口返回了用户上次登录租户ID，则不需要重新选择
-        if(loginResult.userInfo?.loginTenantId && loginResult.userInfo?.loginTenantId!==0){
+        if (loginResult.userInfo?.loginTenantId && loginResult.userInfo?.loginTenantId !== 0) {
           isMultiTenant.value = false;
           return;
         }
-        
+
         let tenantArr = loginResult.tenantList;
         if (Array.isArray(tenantArr)) {
           if (tenantArr.length === 0) {
@@ -225,7 +225,7 @@
           if (!unref(isMultiDepart) && !unref(isMultiTenant)) {
             resolve();
           } else {
-            let params = { orgCode: formState.orgCode,loginTenantId: formState.tenantId, username: unref(username) };
+            let params = { orgCode: formState.orgCode, loginTenantId: formState.tenantId, username: unref(username) };
             defHttp.put({ url: '/sys/selectDepart', params }).then((res) => {
               if (res.userInfo) {
                 userStore.setUserInfo(res.userInfo);

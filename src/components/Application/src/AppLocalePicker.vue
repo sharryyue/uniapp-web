@@ -12,7 +12,8 @@
     overlayClassName="app-locale-picker-overlay"
   >
     <span class="cursor-pointer flex items-center">
-      <Icon icon="ion:language" />
+      <!-- <Icon icon="ion:language" /> -->
+      <img src="@/assets/images/language.png" style="width: 36px; height: 36px" />
       <span v-if="showText" class="ml-1">{{ getLocaleText }}</span>
     </span>
   </Dropdown>

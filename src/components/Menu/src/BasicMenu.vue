@@ -244,7 +244,6 @@
         }
         return '';
       };
-
       return {
         handleMenuClick,
         getInlineCollapseOptions,
