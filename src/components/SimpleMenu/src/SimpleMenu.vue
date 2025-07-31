@@ -196,6 +196,9 @@
 
   .@{prefix-cls} {
     padding: 16px 10px;
+    &-sub-title {
+      padding-left: 10px;
+    }
     // margin-right: 20px;
     // .@{namespace}-menu-submenu {
     //   padding: 0 17px;

@@ -4,29 +4,32 @@
 }
 
 .aui-container {
-  max-width: 1000px;
+  width: 27%;
+  min-width: 460px;
+  max-width: 537px;
   margin: 0 auto;
   box-shadow: 0 4px 8px 1px rgba(0, 0, 0, 0.2);
   position: fixed;
   top: 50%;
-  left: 50%;
-  width: 92%;
+  right: 8%;
   height: auto;
-  -webkit-transform: translateX(-50%) translateY(-50%);
-  -moz-transform: translateX(-50%) translateY(-50%);
-  -ms-transform: translateX(-50%) translateY(-50%);
-  transform: translateX(-50%) translateY(-50%);
-  -webkit-transform: translateX(-50%) translateY(-50%);
+  -webkit-transform: translateY(-50%);
+  -moz-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+  -webkit-transform: translateY(-50%);
 }
 
 .aui-form {
   width: 100%;
-  background: #eee;
+  background: #fff;
   display: -webkit-box;
   display: -moz-box;
   display: -ms-flexbox;
   display: -webkit-flex;
   display: flex;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .aui-image {
@@ -45,21 +48,34 @@
 }
 
 .aui-formBox {
-  flex-basis: 40%;
-  -webkit-flex-basis: 40%;
+  width: 100%;
   box-sizing: border-box;
-  padding: 30px 20px;
-  background: #fff;
-  box-shadow: 2px 9px 49px -17px rgba(0, 0, 0, 0.1);
+  padding: 0.8rem 0.56rem;
+  background: url(../icon/form_bg.jpg) no-repeat;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  border-radius: 10px;
+  // box-shadow: 2px 9px 49px -17px rgba(0, 0, 0, 0.1);
 }
 
 .aui-logo {
-  width: 180px;
-  height: 80px;
+  display: flex;
   position: absolute;
-  top: 2%;
-  left: 8%;
+  top: 4%;
+  left: 6%;
   z-index: 4;
+  align-items: center;
+  img:nth-child(1) {
+    width: 80px;
+    height: 73px;
+    margin-right: 13px;
+  }
+   img:nth-child(2) {
+    width: 2.98rem;
+    height: 0.4rem;
+  }
 }
 
 .aui-account-line {
@@ -88,20 +104,22 @@
 }
 
 .aui-input-line {
-  background: #f5f5f9;
+  // background: #f5f5f9;
   border-radius: 2px;
   position: relative;
-  margin: 12px 0;
+  margin: 0.29rem 0;
 }
 
 .aui-input-line input {
   width: 100%;
-  padding: 12px 10px;
+  padding: 8px 10px 8px 0;
   border: none;
-  color: #333333;
-  font-size: 14px;
+  border-bottom: 1px solid #F0F0F0;
+  color: #999999;
+  font-size: 0.2rem;
   background: unset;
-  padding-left: 40px;
+  // border-bottom: 1px solid #F0F0F0;
+  // padding-left: 40px;
 }
 
 .aui-input-line .icon {
@@ -127,12 +145,12 @@
 }
 
 .aui-forgot .aui-input-line input {
-  padding-left: 20px;
+  // padding-left: 20px;
 }
 
 .aui-forgot .aui-input-line {
-  background: none;
-  border: 1px solid #dbdbdb;
+  // background: none;
+  // border: 1px solid #dbdbdb;
   border-radius: 2px;
 }
 
@@ -145,9 +163,10 @@
 }
 
 .aui-forgot .aui-input-line .aui-code-line {
-  border-left: 1px solid #dbdbdb;
+  // border-left: 1px solid #dbdbdb;
   height: 40px;
-  color: #1b90ff;
+  font-size: 0.2rem;
+  color: #298CFA;
 }
 
 .aui-step-box {
@@ -325,10 +344,10 @@
 
 .aui-inputClear {
   width: 100%;
-  border-bottom: 1px solid #cccccc;
+  border-bottom: 1px solid #F0F0F0;
   position: relative;
-  padding-left: 20px;
-  background: #fff;
+  // padding-left: 20px;
+  // background: #fff;
   margin-bottom: 8px;
   margin-top: 20px;
 }
@@ -342,9 +361,10 @@
 .aui-inputClear input {
   width: 100%;
   padding: 10px;
+  padding-left: 0;
   border: none;
   color: #333333;
-  font-size: 14px;
+  font-size: 0.2rem;
   background: none;
 }
 
@@ -390,14 +410,14 @@
 }
 
 .aui-choice input {
-  width: 14px;
-  height: 14px;
+  width: 0.2rem;
+  height: 0.2rem;
   cursor: pointer;
 }
 
 .aui-forget a {
   color: #1b90ff;
-  font-size: 12px;
+  font-size: 0.2rem;
 }
 
 .aui-forget a:hover {
@@ -413,8 +433,9 @@
   padding: 10px 15px;
   font-size: 14px;
   border-radius: 8px;
-  border-color: #67b5ff;
-  background: #1b90ff;
+  // border-color: #67b5ff;
+  // background: #1b90ff;
+  background: linear-gradient( 90deg, #49B4F8 0%, #1876FB 100%);;
   width: 100%;
   cursor: pointer;
   border: none;
@@ -434,13 +455,13 @@
 
 .aui-formButton .aui-linek-code {
   background: #fff;
-  color: #3c3c3c;
-  border: 1px solid #dbdbdb;
+  color: #2485FA;
+  border: 1px solid #2485FA;
 }
 
 .aui-formButton .aui-linek-code:hover {
-  color: #1b90ff;
-  border: 1px solid #1b90ff;
+  // color: #1b90ff;
+  // border: 1px solid #1b90ff;
 }
 
 .aui-third-text {
@@ -519,6 +540,7 @@
     width: 100%;
     max-width: 550px;
     margin-top: 10px;
+    border-radius: 10px;
   }
 
   .aui-content {

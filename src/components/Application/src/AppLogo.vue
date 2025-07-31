@@ -74,6 +74,7 @@
 
     &.light &__title {
       color: @primary-color;
+      margin-left: 0;
     }
 
     &.dark &__title {

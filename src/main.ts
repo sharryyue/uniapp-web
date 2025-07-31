@@ -24,6 +24,7 @@ import { useAppStoreWithOut } from '@/store/modules/app';
 
 // 注册online模块lib
 import { registerPackages } from '/@/utils/monorepo/registerPackages';
+import '@/utils/rem.ts'; // rem适配
 
 // 程序入口
 async function main() {

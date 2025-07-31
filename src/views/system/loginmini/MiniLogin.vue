@@ -1,54 +1,53 @@
 <template>
   <div :class="prefixCls" class="login-background-img">
-    <AppLocalePicker class="absolute top-4 right-4 enter-x xl:text-gray-600" :showText="false"/>
     <AppDarkModeToggle class="absolute top-3 right-7 enter-x" />
-<!--    <div class="aui-logo" v-if="!getIsMobile">
-      <div>
-        <h3>
-          <img :src="logoImg" alt="jeecg" />
-        </h3>
-      </div>
+    <div class="aui-logo" v-if="!getIsMobile">
+      <img :src="logoImg" alt="satelcom" />
+      <img :src="logoTxtImg" alt="satelcomTxt" />
     </div>
     <div v-else class="aui-phone-logo">
-      <img :src="logoImg" alt="jeecg" />
-    </div>-->
+      <img :src="logoImg" alt="satelcom" />
+    </div>
     <div v-show="type === 'login'">
       <div class="aui-content">
         <div class="aui-container">
           <div class="aui-form">
-            <div class="aui-image">
-<!--              <div class="aui-image-text">
-                <img :src="adTextImg" />
-              </div>-->
-            </div>
+            <!-- <div class="aui-image"> </div> -->
             <div class="aui-formBox">
+              <AppLocalePicker class="appLocale-picker absolute" :languageIcon="languageIcon" :showText="false" />
               <div class="aui-formWell">
-                <div class="aui-flex aui-form-nav investment_title">
+                <!-- <div class="aui-flex aui-form-nav investment_title">
                   <div class="aui-flex-box" :class="activeIndex === 'accountLogin' ? 'activeNav on' : ''" @click="loginClick('accountLogin')"
                     >{{ t('sys.login.signInFormTitle') }}
                   </div>
                   <div class="aui-flex-box" :class="activeIndex === 'phoneLogin' ? 'activeNav on' : ''" @click="loginClick('phoneLogin')"
                     >{{ t('sys.login.mobileSignInFormTitle') }}
                   </div>
+                </div> -->
+                <div class="investment_title">
+                  {{ activeIndex === 'accountLogin' ? t('sys.login.signInFormTitle') : t('sys.login.mobileSignInFormTitle') }}
                 </div>
-                <div class="aui-form-box" style="height: 180px">
-                  <a-form ref="loginRef" :model="formData" v-if="activeIndex === 'accountLogin'" @keyup.enter.native="loginHandleClick">
+                <div class="aui-form-box" style="margin-bottom: 0.2rem">
+                  <a-form
+                    ref="loginRef"
+                    :model="formData"
+                    v-if="activeIndex === 'accountLogin'"
+                    layout="vertical"
+                    @keyup.enter.native="loginHandleClick"
+                  >
                     <div class="aui-account">
                       <div class="aui-inputClear">
-                        <i class="icon icon-code"></i>
-                        <a-form-item>
+                        <a-form-item :label="t('sys.login.account')">
                           <a-input class="fix-auto-fill" :placeholder="t('sys.login.userName')" v-model:value="formData.username" />
                         </a-form-item>
                       </div>
                       <div class="aui-inputClear">
-                        <i class="icon icon-password"></i>
-                        <a-form-item>
+                        <a-form-item :label="t('sys.login.passwordLabel')">
                           <a-input class="fix-auto-fill" type="password" :placeholder="t('sys.login.password')" v-model:value="formData.password" />
                         </a-form-item>
                       </div>
                       <div class="aui-inputClear">
-                        <i class="icon icon-code"></i>
-                        <a-form-item>
+                        <a-form-item :label="t('sys.login.captcha')">
                           <a-input class="fix-auto-fill" type="text" :placeholder="t('sys.login.inputCode')" v-model:value="formData.inputCode" />
                         </a-form-item>
                         <div class="aui-code">
@@ -60,7 +59,7 @@
                         <div class="aui-flex-box">
                           <div class="aui-choice">
                             <a-input class="fix-auto-fill" type="checkbox" v-model:value="rememberMe" />
-                            <span style="margin-left: 5px">{{ t('sys.login.rememberMe') }}</span>
+                            <span style="margin-left: 5px; font-size: 0.2rem">{{ t('sys.login.rememberMe') }}</span>
                           </div>
                         </div>
                         <div class="aui-forget">
@@ -72,9 +71,11 @@
                   <a-form v-else ref="phoneFormRef" :model="phoneFormData" @keyup.enter.native="loginHandleClick">
                     <div class="aui-account phone">
                       <div class="aui-inputClear phoneClear">
+                        <div class="aui-input-label">{{ t('sys.login.mobileLabel') }}</div>
                         <a-input class="fix-auto-fill" :placeholder="t('sys.login.mobile')" v-model:value="phoneFormData.mobile" />
                       </div>
                       <div class="aui-inputClear">
+                        <div class="aui-input-label">{{ t('sys.login.captcha') }}</div>
                         <a-input class="fix-auto-fill" :maxlength="6" :placeholder="t('sys.login.smsCode')" v-model:value="phoneFormData.smscode" />
                         <div v-if="showInterval" class="aui-code" @click="getLoginCode">
                           <a>{{ t('component.countdown.normalText') }}</a>
@@ -89,7 +90,13 @@
                 <div class="aui-formButton">
                   <div class="aui-flex">
                     <a-button :loading="loginLoading" class="aui-link-login" type="primary" @click="loginHandleClick">
-                      {{ t('sys.login.loginButton') }}</a-button>
+                      {{ t('sys.login.loginButton') }}</a-button
+                    >
+                  </div>
+                  <div class="aui-flex">
+                    <a-button class="aui-link-login" type="ghost" @click="loginClick()">
+                      {{ activeIndex === 'accountLogin' ? t('sys.login.mobileSignInFormTitle') : t('sys.login.signInFormTitle') }}</a-button
+                    >
                   </div>
                   <!-- <div class="aui-flex">
                     <a class="aui-linek-code aui-flex-box" @click="codeHandleClick">{{ t('sys.login.qrSignInFormTitle') }}</a>
@@ -162,16 +169,18 @@
   import MiniForgotpad from './MiniForgotpad.vue';
   import MiniRegister from './MiniRegister.vue';
   import MiniCodelogin from './MiniCodelogin.vue';
-  import logoImg from '/@/assets/loginmini/icon/jeecg_logo.png';
+  import logoImg from '/@/assets/loginmini/icon/logo.png';
+  import logoTxtImg from '/@/assets/loginmini/icon/logo-title.png';
   import adTextImg from '/@/assets/loginmini/icon/jeecg_ad_text.png';
   import { AppLocalePicker, AppDarkModeToggle } from '/@/components/Application';
   import { useLocaleStore } from '/@/store/modules/locale';
-  import { useDesign } from "/@/hooks/web/useDesign";
-  import { useAppInject } from "/@/hooks/web/useAppInject";
+  import { useDesign } from '/@/hooks/web/useDesign';
+  import { useAppInject } from '/@/hooks/web/useAppInject';
   import { GithubFilled, WechatFilled, DingtalkCircleFilled, createFromIconfontCN } from '@ant-design/icons-vue';
   import CaptchaModal from '@/components/jeecg/captcha/CaptchaModal.vue';
-  import { useModal } from "@/components/Modal";
-  import { ExceptionEnum } from "@/enums/exceptionEnum";
+  import { useModal } from '@/components/Modal';
+  import { ExceptionEnum } from '@/enums/exceptionEnum';
+  import languageIcon from '/@/assets/loginmini/icon/language.png';
 
   const IconFont = createFromIconfontCN({
     scriptUrl: '//at.alicdn.com/t/font_2316098_umqusozousr.js',
@@ -243,8 +252,8 @@
   /**
    * 切换登录方式
    */
-  function loginClick(type) {
-    activeIndex.value = type;
+  function loginClick() {
+    activeIndex.value = activeIndex.value === 'accountLogin' ? 'phoneLogin' : 'accountLogin';
   }
 
   /**
@@ -344,8 +353,8 @@
       return;
     }
     //update-begin---author:wangshuai---date:2024-04-18---for:【QQYUN-9005】同一个IP，1分钟超过5次短信，则提示需要验证码---
-    const result = await getCaptcha({ mobile: phoneFormData.mobile, smsmode: SmsEnum.FORGET_PASSWORD }).catch((res) =>{
-      if(res.code === ExceptionEnum.PHONE_SMS_FAIL_CODE){
+    const result = await getCaptcha({ mobile: phoneFormData.mobile, smsmode: SmsEnum.FORGET_PASSWORD }).catch((res) => {
+      if (res.code === ExceptionEnum.PHONE_SMS_FAIL_CODE) {
         openCaptchaModal(true, {});
       }
     });
@@ -400,7 +409,7 @@
    */
   function handleSuccess(value) {
     Object.assign(formData, value);
-    Object.assign(phoneFormData, { mobile: "", smscode: "" });
+    Object.assign(phoneFormData, { mobile: '', smscode: '' });
     type.value = 'login';
     activeIndex.value = 'accountLogin';
     handleChangeCheckCode();
@@ -461,114 +470,168 @@
     color: #aaa !important;
   }
 
-  :deep(.jeecg-dark-switch){
-    position:absolute;
+  :deep(.satelcom-dark-switch) {
+    position: absolute;
     margin-right: 10px;
   }
-  .aui-link-login{
-    height: 42px;
-    padding: 10px 15px;
-    font-size: 14px;
-    border-radius: 8px;
-    margin-top: 15px;
+  .aui-link-login {
+    height: 54px;
+    font-size: 0.2rem;
+    border-radius: 10px;
+    margin-top: 10px;
     margin-bottom: 8px;
     flex: 1;
+  }
+  .aui-link-login.ant-btn-primary {
+    background: linear-gradient(90deg, #49b4f8 0%, #1876fb 100%);
+    box-shadow: 10px 10px 10px 0px #d6d6d6;
+    border: none;
     color: #fff;
   }
-  .aui-phone-logo{
+  .aui-link-login.ant-btn-ghost {
+    background: #ffffff;
+    border: 1px solid #2485fa;
+    color: #2485fa;
+  }
+  .aui-phone-logo {
     position: absolute;
     margin-left: 10px;
-    width: 60px;
-    top:2px;
+    width: 0.6rem;
+    top: 2px;
     z-index: 4;
   }
-  .top-3{
+  .top-3 {
     top: 0.45rem;
   }
 </style>
 
 <style lang="less">
-@prefix-cls: ~'@{namespace}-mini-login';
-@dark-bg: #293146;
+  @prefix-cls: ~'@{namespace}-mini-login';
+  @dark-bg: #293146;
 
-html[data-theme='dark'] {
-  .@{prefix-cls} {
-    background-color: @dark-bg !important;
-    background-image: none;
-
-    &::before {
-      background-image: url(/@/assets/svg/login-bg-dark.svg);
-    }
-    .aui-inputClear{
-      background-color: #232a3b !important;
-    }
-    .ant-input,
-    .ant-input-password {
-      background-color: #232a3b !important;
-    }
-
-    .ant-btn:not(.ant-btn-link):not(.ant-btn-primary) {
-      border: 1px solid #4a5569 !important;
-    }
-
-    &-form {
-      background: @dark-bg !important;
-    }
-
-    .app-iconify {
-      color: #fff !important;
-    }
-    .aui-inputClear input,.aui-input-line input,.aui-choice{
-      color: #c9d1d9 !important;
-    }
-
-    .aui-formBox{
+  html[data-theme='dark'] {
+    .@{prefix-cls} {
       background-color: @dark-bg !important;
-    }
-    .aui-third-text span{
-      background-color: @dark-bg !important;
-    }
-    .aui-form-nav .aui-flex-box{
-      color: #c9d1d9 !important;
-    }
+      background-image: none;
 
-    .aui-formButton .aui-linek-code{
-      background:  @dark-bg !important;
-      color: white !important;
-    }
-    .aui-code-line{
-      border-left: none !important;
-    }
-    .ant-checkbox-inner,.aui-success h3{
-      border-color: #c9d1d9;
-    }
-    //update-begin---author:wangshuai ---date:20230828  for：【QQYUN-6363】这个样式代码有问题，不在里面，导致表达式有问题------------
-    &-sign-in-way {
-      .anticon {
-        font-size: 22px !important;
-        color: #888 !important;
-        cursor: pointer !important;
+      &::before {
+        background-image: url(/@/assets/svg/login-bg-dark.svg);
+      }
+      .aui-inputClear {
+        background-color: #232a3b !important;
+      }
+      .ant-input,
+      .ant-input-password {
+        background-color: #232a3b !important;
+      }
 
-        &:hover {
-          color: @primary-color !important;
+      .ant-btn:not(.ant-btn-link):not(.ant-btn-primary) {
+        border: 1px solid #4a5569 !important;
+      }
+
+      &-form {
+        background: @dark-bg !important;
+      }
+
+      .app-iconify {
+        color: #fff !important;
+      }
+      .aui-inputClear input,
+      .aui-input-line input,
+      .aui-choice {
+        color: #c9d1d9 !important;
+      }
+
+      .aui-formBox {
+        background-color: @dark-bg !important;
+      }
+      .aui-third-text span {
+        background-color: @dark-bg !important;
+      }
+      .aui-form-nav .aui-flex-box {
+        color: #c9d1d9 !important;
+      }
+
+      .aui-formButton .aui-linek-code {
+        background: @dark-bg !important;
+        color: white !important;
+      }
+      .aui-code-line {
+        border-left: none !important;
+      }
+      .ant-checkbox-inner,
+      .aui-success h3 {
+        border-color: #c9d1d9;
+      }
+      //update-begin---author:wangshuai ---date:20230828  for：【QQYUN-6363】这个样式代码有问题，不在里面，导致表达式有问题------------
+      &-sign-in-way {
+        .anticon {
+          font-size: 22px !important;
+          color: #888 !important;
+          cursor: pointer !important;
+
+          &:hover {
+            color: @primary-color !important;
+          }
         }
       }
+      //update-end---author:wangshuai ---date:20230828  for：【QQYUN-6363】这个样式代码有问题，不在里面，导致表达式有问题------------
     }
-    //update-end---author:wangshuai ---date:20230828  for：【QQYUN-6363】这个样式代码有问题，不在里面，导致表达式有问题------------
+
+    input.fix-auto-fill,
+    .fix-auto-fill input {
+      -webkit-text-fill-color: #c9d1d9 !important;
+      box-shadow: inherit !important;
+    }
+
+    .ant-divider-inner-text {
+      font-size: 12px !important;
+      color: @text-color-secondary !important;
+    }
+    .aui-third-login a {
+      background: transparent;
+    }
   }
 
-  input.fix-auto-fill,
-  .fix-auto-fill input {
-    -webkit-text-fill-color: #c9d1d9 !important;
-    box-shadow: inherit !important;
+  .investment_title {
+    font-size: 0.36rem;
+    color: #333333;
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    margin-bottom: 0.6rem !important;
+    &::before {
+      content: '';
+      width: 0.08rem;
+      height: 0.36rem;
+      margin-right: 10px;
+      background: #1876fb;
+      display: inline-block;
+      border-radius: 0px 0px 0px 0px;
+    }
+  }
+  .ant-form-item-label label {
+    &::after {
+      display: none;
+    }
   }
 
-  .ant-divider-inner-text {
-    font-size: 12px !important;
-    color: @text-color-secondary !important;
+  .aui-inputClear label,
+  .aui-input-label {
+    line-height: 1;
+    font-size: 0.22rem !important;
+    color: #333333 !important;
   }
-  .aui-third-login a{
-    background: transparent;
+
+  .ant-form-item-label {
+    padding-bottom: 0 !important;
   }
-}
+  .appLocale-picker {
+    right: 15px;
+    top: 15px;
+    img {
+      width: 0.45rem !important;
+      height: 0.45rem !important;
+    }
+  }
 </style>
