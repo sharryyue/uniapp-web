@@ -195,9 +195,9 @@
   @prefix-cls: ~'@{namespace}-simple-menu';
 
   .@{prefix-cls} {
-    padding: 16px 10px;
+    padding: 0.3rem 0.15rem;
     &-sub-title {
-      padding-left: 10px;
+      padding-left: 0.1rem;
     }
     // margin-right: 20px;
     // .@{namespace}-menu-submenu {
@@ -206,7 +206,7 @@
   }
 
   .app-iconify.anticon {
-    font-size: 18px !important;
+    font-size: 0.18rem !important;
   }
 
   .@{namespace}-menu-light.@{namespace}-menu-vertical.@{namespace}-menu-collapse > li.@{namespace}-menu-item-active::before,

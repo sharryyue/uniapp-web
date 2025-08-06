@@ -107,7 +107,7 @@ const setting: ProjectConfig = {
     // Whether to show dom
     hidden: false,
     // 菜单宽度
-    menuWidth: 240,
+    menuWidth: 257,
     // 菜单模式
     mode: MenuModeEnum.INLINE,
     // 菜单类型

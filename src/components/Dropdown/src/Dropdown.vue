@@ -22,7 +22,7 @@
               <div class="dropdown-event-area">
                 <Icon :icon="item.icon" v-if="item.icon && item.iconColor" :color="item.iconColor" />
                 <Icon :icon="item.icon" v-else-if="item.icon" />
-                <span class="ml-1">{{ item.text }}</span>
+                <span>{{ item.text }}</span>
               </div>
             </a-popconfirm>
             <!--  设置动态插槽   -->
@@ -32,7 +32,7 @@
             <template v-else>
               <Icon :icon="item.icon" v-if="item.icon && item.iconColor" :color="item.iconColor" />
               <Icon :icon="item.icon" v-else-if="item.icon" />
-              <span class="ml-1">{{ item.text }}</span>
+              <span>{{ item.text }}</span>
             </template>
           </a-menu-item>
           <a-menu-divider v-if="item.divider" :key="`d-${item.event}`" />
@@ -43,7 +43,6 @@
 </template>
 
 <script lang="ts" setup>
-
   import { computed, PropType, ref } from 'vue';
   import type { DropMenu } from './typing';
   import { Dropdown, Menu, Popconfirm } from 'ant-design-vue';

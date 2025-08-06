@@ -71,8 +71,10 @@
     flex: 1 1 auto;
     min-height: 0;
     background-color: #fff !important;
-    margin-top: 19px;
+    margin-top: 0.19rem;
     border-radius: 20px;
+    display: flex;
+    flex-direction: column;
     // > div:nth-child(2) {
     //   height: calc(100% - 50px) !important;
     // }

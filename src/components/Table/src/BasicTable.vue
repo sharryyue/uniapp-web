@@ -14,7 +14,6 @@
         <slot :name="item" v-bind="data || {}"></slot>
       </template>
     </BasicForm>
-
     <!-- antd v3 升级兼容，阻止数据的收集，防止控制台报错 -->
     <!-- https://antdv.com/docs/vue/migration-v3-cn -->
     <a-form-item-rest>
@@ -56,6 +55,9 @@
               <slot name="bodyCell" v-bind="data || {}"></slot>
             </template>
             <!-- 一些警告以及报错(针对表格) -->
+          </template>
+          <template #emptyText>
+            <img class="table-empty" src="/@/assets/images/empty.png" alt="暂无数据" />
           </template>
           <!-- 添加antd的TableSummary功能兼容老的summary（表尾合计） -->
           <template v-if="showSummaryRef && !getBindValues.showSummary" #summary="data">
@@ -479,23 +481,34 @@
     max-width: 100%;
     height: 100%;
     .ant-table-container {
-      .ant-table-header {
+      .ant-table-thead {
         th {
           background: #eef1f9;
           font-weight: 400;
-          // font-size: 15px;
+          font-size: 0.16rem;
           color: #666666;
         }
       }
-      .ant-table-body {
+      .ant-table-body,
+      .ant-table-tbody {
         td {
           color: #333333;
-          // font-size: 14px;
+          font-size: 0.16rem;
+        }
+        .ant-table-cell {
+          overflow: hidden;
+        }
+        .ant-empty-normal {
+          margin: 16px 0 !important;
         }
       }
       .satelcom-basic-table-row__striped td {
         background: #fcfcfc;
         z-index: 1;
+      }
+      .table-empty {
+        width: 1.42rem;
+        height: 1.42rem;
       }
     }
 
@@ -510,11 +523,11 @@
     }
     // update-end--author:liaozhiyang---date:20240613---for：【TV360X-1232】查询区域隐藏后点击刷新不走请求了(采用css隐藏)
     &-form-container {
-      padding: 10px;
+      padding: 0.32rem 0.4rem;
 
       .ant-form {
-        padding: 12px 10px 6px 10px;
-        margin-bottom: 8px;
+        padding: 12px 10px 0 10px;
+        // margin-bottom: 8px;
         background-color: @component-background;
         border-radius: 2px;
       }
@@ -533,7 +546,7 @@
     //update-end-author:liusq---date:20230517--for: [issues/526]RangePicker 设置预设范围按钮样式问题---
 
     .ant-table-wrapper {
-      padding: 10px;
+      // padding: 10px;
       background-color: @component-background;
       border-radius: 2px;
 
@@ -574,7 +587,7 @@
       display: flex;
       align-items: center;
       &-total-text {
-        font-size: 15px;
+        font-size: 0.16rem;
         color: rgba(0, 0, 0, 0.6);
         margin-right: 8px;
       }
@@ -582,31 +595,31 @@
         color: #666666;
       }
       &-item {
-        font-size: 15px;
+        font-size: 0.16rem;
         color: #666666;
-        height: 30px !important;
-        line-height: 30px !important;
+        height: 0.33rem !important;
+        line-height: 0.33rem !important;
       }
       &-item-active {
-        min-width: 30px !important;
-        height: 30px;
+        min-width: 0.33rem !important;
+        height: 0.33rem;
         font-weight: 400;
       }
       &-options {
-        padding-left: 10px;
-        height: 30px;
-        line-height: 30px;
+        padding-left: 0.1rem;
+        height: 0.33rem;
+        line-height: 0.33rem;
         .ant-select-selector {
-          height: 30px !important;
-          line-height: 30px !important;
+          height: 0.33rem !important;
+          line-height: 0.33rem !important;
           display: flex;
           align-items: center;
-          font-size: 15px;
+          font-size: 0.16rem;
         }
         &-quick-jumper {
-          height: 30px !important;
-          line-height: 30px !important;
-          font-size: 15px;
+          height: 0.33rem !important;
+          line-height: 0.33rem !important;
+          font-size: 0.16rem;
         }
       }
     }

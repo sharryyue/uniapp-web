@@ -13,8 +13,8 @@
   >
     <span class="cursor-pointer flex items-center">
       <!-- <Icon icon="ion:language" /> -->
-      <img :src="languageIcon || '@/assets/images/language.png'" style="width: 36px; height: 36px" />
-      <span v-if="showText" class="ml-1">{{ getLocaleText }}</span>
+      <img :src="languageIcon || '@/assets/images/language.png'" style="width: 0.37rem; height: 0.37rem" />
+      <span v-if="showText">{{ getLocaleText }}</span>
     </span>
   </Dropdown>
 </template>

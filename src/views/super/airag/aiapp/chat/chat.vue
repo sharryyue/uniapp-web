@@ -753,7 +753,7 @@
     padding: 20px;
 
     .content {
-      height: 100%;
+      height: calc(100% - 60px);
       width: 100%;
       background: #fff;
       display: flex;

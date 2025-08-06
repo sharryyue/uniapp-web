@@ -103,13 +103,13 @@
 </script>
 <style lang="less" scoped>
   .textWrap {
-    border-radius: 0.375rem;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+    border-radius: 0.075rem;
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;
+    padding-left: 0.15rem;
+    padding-right: 0.15rem;
+    font-size: 0.175rem;
+    line-height: 0.25rem;
   }
   .self {
     // background-color: #d2f9d1;
@@ -122,7 +122,7 @@
   .chatgpt {
     background-color: #f4f6f8;
 
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+    font-size: 0.175rem;
+    line-height: 0.25rem;
   }
 </style>

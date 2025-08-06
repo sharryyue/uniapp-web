@@ -156,7 +156,7 @@
 
 <script lang="ts" setup>
   import { ref } from 'vue';
-  import noDataPng from '/@/assets/images/nodata.png';
+  import noDataPng from '/@/assets/images/empty.png';
   import { useMessage } from '/@/hooks/web/useMessage';
   import JEllipsis from '/@/components/Form/src/jeecg/components/JEllipsis.vue';
   import { BulbTwoTone, BellTwoTone } from '@ant-design/icons-vue';
@@ -385,24 +385,26 @@
 
     :deep(
       .ant-table-small
-      > .ant-table-content
-      > .ant-table-fixed-left
-      > .ant-table-body-outer
-      > .ant-table-body-inner
-      > table
-      > .ant-table-thead
-      > tr
-      > th),
+        > .ant-table-content
+        > .ant-table-fixed-left
+        > .ant-table-body-outer
+        > .ant-table-body-inner
+        > table
+        > .ant-table-thead
+        > tr
+        > th
+    ),
     :deep(
       .ant-table-small
-      > .ant-table-content
-      > .ant-table-fixed-right
-      > .ant-table-body-outer
-      > .ant-table-body-inner
-      > table
-      > .ant-table-thead
-      > tr
-      > th) {
+        > .ant-table-content
+        > .ant-table-fixed-right
+        > .ant-table-body-outer
+        > .ant-table-body-inner
+        > table
+        > .ant-table-thead
+        > tr
+        > th
+    ) {
       border-bottom: 1px solid #90aeff;
     }
 

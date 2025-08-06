@@ -239,13 +239,13 @@
 
   .ant-layout .@{prefix-cls} {
     display: flex;
-    padding: 0 28px 0 26px;
+    padding: 0 0.28rem 0 0.39rem;
     // update-begin--author:liaozhiyang---date:20240407---for：【QQYUN-8762】顶栏高度
     height: @header-height;
     // update-end--author:liaozhiyang---date:20240407---for：【QQYUN-8762】顶栏高度
     align-items: center;
-    border-radius: 20px;
-    background: url(../../../assets/images/top-header.jpg) no-repeat !important;
+    border-radius: 0.15rem;
+    background: url(../../../assets/images/top-avatar.png) no-repeat !important;
     background-size: 100% 100% !important;
 
     .headerIntroductionClass {

@@ -30,7 +30,7 @@
 
   import { useMessage } from '/@/hooks/web/useMessage';
 
-  import headerImg from '/@/assets/images/header.jpg';
+  import headerImg from '/@/assets/images/avatar.png';
   import { defHttp } from '/@/utils/http/axios';
   import { baseSetschemas } from './data';
   import { useUserStore } from '/@/store/modules/user';
@@ -73,8 +73,8 @@
         userinfo.avatar = data;
         userStore.setUserInfo(userinfo);
         //update-begin---author:wangshuai ---date:20220909  for：[VUEN-2161]用户设置上传头像成功之后直接保存------------
-        if(data){
-          defHttp.post({ url: '/sys/user/appEdit', params:{avatar:data} });
+        if (data) {
+          defHttp.post({ url: '/sys/user/appEdit', params: { avatar: data } });
         }
         //update-end---author:wangshuai ---date:20220909  for：[VUEN-2161]用户设置上传头像成功之后直接保存--------------
       }
@@ -84,7 +84,7 @@
       async function handleSubmit() {
         try {
           let values = await validate();
-          values.avatar = userStore.getUserInfo.avatar
+          values.avatar = userStore.getUserInfo.avatar;
           console.log('values', values);
           //提交表单
           defHttp.post({ url: '/sys/user/appEdit', params: values });

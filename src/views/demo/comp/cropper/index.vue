@@ -31,7 +31,7 @@
   import { CollapseContainer } from '/@/components/Container';
   import { CropperImage, CropperAvatar } from '/@/components/Cropper';
   import { uploadApi } from '/@/api/sys/upload';
-  import img from '/@/assets/images/header.jpg';
+  import img from '/@/assets/images/avatar.png';
   import { useUserStore } from '/@/store/modules/user';
 
   export default defineComponent({

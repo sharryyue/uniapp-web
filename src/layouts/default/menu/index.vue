@@ -87,7 +87,7 @@
       const getWrapperStyle = computed((): CSSProperties => {
         return {
           // height: `calc(100% - ${unref(getIsShowLogo) ? '60px' : '0px'})`,
-          height: `calc(100vh - ${unref(getCollapsed) ? '167px' : '187px'})`,
+          height: `calc(100vh - ${unref(getCollapsed) ? '1.67rem' : '1.78rem'})`,
         };
       });
 
@@ -224,25 +224,28 @@
 
   .layout-menu-footer {
     background-color: rgba(76, 144, 250, 0.14);
-    height: 50px;
+    height: 0.5rem;
     display: flex;
     align-items: center;
     border-radius: 0 0 20px 20px;
     cursor: pointer;
+    position: absolute;
+    width: 100%;
+    bottom: 0;
 
     img {
-      margin-left: 40px;
-      width: 21px;
-      height: 18px;
+      margin-left: 0.35rem;
+      width: 0.21rem;
+      height: 0.18rem;
     }
   }
 
   .layout-menu-footer--collapsed {
-    height: 32px;
-    img {
-      width: 15px;
-      height: 13px;
-    }
+    // height: 32px;
+    // img {
+    //   width: 15px;
+    //   height: 13px;
+    // }
   }
 
   .layout-menu-footer--mobile {

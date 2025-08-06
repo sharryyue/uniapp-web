@@ -4,6 +4,7 @@
     <div class="aui-logo" v-if="!getIsMobile">
       <img :src="logoImg" alt="satelcom" />
       <img :src="logoTxtImg" alt="satelcomTxt" />
+      <img class="aui-logo-slogan" :src="logoSloganImg" alt="satelcomSlogan" />
     </div>
     <div v-else class="aui-phone-logo">
       <img :src="logoImg" alt="satelcom" />
@@ -171,7 +172,7 @@
   import MiniCodelogin from './MiniCodelogin.vue';
   import logoImg from '/@/assets/loginmini/icon/logo.png';
   import logoTxtImg from '/@/assets/loginmini/icon/logo-title.png';
-  import adTextImg from '/@/assets/loginmini/icon/jeecg_ad_text.png';
+  import logoSloganImg from '/@/assets/loginmini/icon/logo-slogan.png';
   import { AppLocalePicker, AppDarkModeToggle } from '/@/components/Application';
   import { useLocaleStore } from '/@/store/modules/locale';
   import { useDesign } from '/@/hooks/web/useDesign';
@@ -506,6 +507,23 @@
 </style>
 
 <style lang="less">
+  @keyframes rotateAnimation {
+    0% {
+      transform: rotate(-15deg);
+    } /* 开始时旋转0度 */
+    25% {
+      transform: rotate(0);
+    } /* 中间旋转180度 */
+    50% {
+      transform: rotate(15deg);
+    }
+    75% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(-15deg);
+    }
+  }
   @prefix-cls: ~'@{namespace}-mini-login';
   @dark-bg: #293146;
 
@@ -593,6 +611,15 @@
     }
   }
 
+  .aui-logo {
+    &-slogan {
+      position: absolute;
+      top: 0.46rem;
+      left: 50%;
+      transform-origin: top center; /* 默认值，但明确指定也无妨 */
+      animation: rotateAnimation 8s infinite linear;
+    }
+  }
   .investment_title {
     font-size: 0.36rem;
     color: #333333;

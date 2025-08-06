@@ -3,19 +3,19 @@
     <div class="btnArea" style="width: 100%" :style="{ textAlign: actionColOpt.style.textAlign }">
       <FormItem>
         <slot name="submitBefore"></slot>
-        <Button type="primary" class="mr-2" v-bind="getSubmitBtnOptions" @click="submitAction" v-if="showSubmitButton">
+        <Button type="primary" v-bind="getSubmitBtnOptions" @click="submitAction" v-if="showSubmitButton">
           {{ getSubmitBtnOptions.text }}
         </Button>
 
         <slot name="resetBefore"></slot>
-        <Button type="primary" ghost class="mr-2" v-bind="getResetBtnOptions" @click="resetAction" v-if="showResetButton">
+        <Button type="primary" ghost style="margin-left: 0.15rem" v-bind="getResetBtnOptions" @click="resetAction" v-if="showResetButton">
           {{ getResetBtnOptions.text }}
         </Button>
 
         <slot name="advanceBefore"></slot>
-        <Button type="link" size="small" @click="toggleAdvanced" v-if="showAdvancedButton && !hideAdvanceBtn">
+        <Button type="link" size="small" style="margin-left: 0.15rem" @click="toggleAdvanced" v-if="showAdvancedButton && !hideAdvanceBtn">
           {{ isAdvanced ? t('component.form.putAway') : t('component.form.unfold') }}
-          <BasicArrow class="ml-1" :expand="!isAdvanced" up />
+          <BasicArrow :expand="!isAdvanced" up />
         </Button>
         <slot name="advanceAfter"></slot>
       </FormItem>
@@ -136,10 +136,14 @@
     :deep(button) {
       display: flex;
       align-items: center;
+      font-size: 0.16rem;
     }
   }
   // update-end--author:liaozhiyang---date:20240617---for：【TV360X-999】在1753px宽度下 流程设计页面查询的展开换行了
   .action-wrapper {
     margin-left: auto;
+    :deep(.app-iconify.anticon) {
+      font-size: 0.16rem;
+    }
   }
 </style>

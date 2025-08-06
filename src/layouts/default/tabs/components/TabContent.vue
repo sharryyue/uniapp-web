@@ -5,7 +5,7 @@
       <!-- <span v-if="showPrefixIcon" :class="`${prefixCls}__prefix-icon`" @click="handleContext">
         <Icon :icon="prefixIconType" :size="14" />
       </span> -->
-      <span class="ml-1">{{ getTitle }}</span>
+      <span>{{ getTitle }}</span>
     </div>
     <span :class="`${prefixCls}__extra-quick`" v-else @click="handleContext">
       <Icon icon="ion:chevron-down" />

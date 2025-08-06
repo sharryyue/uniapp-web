@@ -2,7 +2,7 @@
   <span :class="`${prefixCls}__extra-redo`" @click="handleRedo">
     <!-- <SvgIcon name="reload-01"></SvgIcon> -->
     <img src="/src/assets/images/refresh.png" />
-    <span class="ml-1">刷新</span>
+    <span style="margin-left: 2px">刷新</span>
   </span>
 </template>
 <script lang="ts">
@@ -40,14 +40,14 @@
     display: flex !important;
     align-items: center;
     width: auto !important;
-    padding-right: 18px;
+    padding-right: 0.18rem;
     img {
-      width: 15px;
-      height: 15px;
-      margin-right: 7px;
+      width: 0.15rem;
+      height: 0.15rem;
+      margin-right: 0.05rem;
     }
     span {
-      font-size: 14px;
+      font-size: 0.16rem;
       color: #666666;
     }
   }

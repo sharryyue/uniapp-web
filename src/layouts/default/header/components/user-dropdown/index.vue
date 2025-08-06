@@ -46,7 +46,7 @@
   import { useModal } from '/@/components/Modal';
   import { useMessage } from '/src/hooks/web/useMessage';
   import { useGo } from '/@/hooks/web/usePage';
-  import headerImg from '/@/assets/images/header.jpg';
+  import headerImg from '/@/assets/images/avatar.png';
   import { propTypes } from '/@/utils/propTypes';
   import { openWindow } from '/@/utils';
 
@@ -212,8 +212,8 @@
     align-items: center;
 
     img {
-      width: 36px;
-      height: 36px;
+      width: 0.37rem;
+      height: 0.37rem;
       // margin-right: 12px;
     }
 

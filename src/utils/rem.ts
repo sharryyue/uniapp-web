@@ -13,7 +13,8 @@
       // if (clientW >= 750) {
       //     doc.getElementsByTagName('html')[0].style.fontSize = '100px';
       // } else {
-      doc.getElementsByTagName('html')[0].style.fontSize = (100 * (clientW / 1920) < 75 ? 75 : 100 * (clientW / 1920)) + 'px';
+      const fontSize = 100 * (clientW / 1920);
+      doc.getElementsByTagName('html')[0].style.fontSize = (fontSize < 85 ? 85 : fontSize > 100 ? 100 : fontSize) + 'px';
       // }
     };
 

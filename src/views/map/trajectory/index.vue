@@ -1,106 +1,127 @@
 <template>
-  <div class="jeecg-basic-table-form-container">
-    <a-form ref="formRef" :model="queryParam" :label-col="labelCol" :wrapper-col="wrapperCol">
-      <a-row :gutter="24">
-        <a-col :lg="6">
-          <a-form-item label="车牌号">
-            <a-select
-              v-model:value="queryParam.carId"
-              show-search
-              placeholder="Select a car"
-              style="width: 200px"
-              :options="options"
-              :filter-option="filterOption"
-              @focus="handleFocus"
-              @blur="handleBlur"
-              @change="handleChange"
-            ></a-select>
-          </a-form-item>
-        </a-col>
-        <a-col :lg="6">
-          <a-form-item label="行驶时间">
-            <a-range-picker
-              v-model:value="queryParam.rangeTime"
-              :presets="rangePresets"
-              show-time
-              style="width: 400px"
-              format="YYYY-MM-DD HH:mm:ss"
-              :placeholder="['Start Time', 'End Time']"
-              @change="onRangeChange"
-              @ok="onRangeOk"
-            />
-          </a-form-item>
-        </a-col>
-        <span style="float: left; overflow: hidden; margin-left: 300px" class="table-page-search-submitButtons">
-          <a-col :lg="6">
-            <a-button type="primary" preIcon="ant-design:search-outlined">查询</a-button>
-          </a-col>
-        </span>
-      </a-row>
-    </a-form>
+  <div class="track-container">
+    <div class="basic-table-form-container">
+      <BasicForm @register="registerForm" @submit="handleSubmit" @reset="handleSubmit" />
+    </div>
+    <div class="map-container">
+      <div id="container"></div>
+      <!--悬浮-->
+      <div class="control-contanier">
+        <!-- 播放 -->
+        <div class="control-contanier-btn" @click="startAnimation">
+          <div class="play-icon"></div>
+          <div>播放</div>
+        </div>
+        <!-- 暂停 -->
+        <div class="control-contanier-btn" @click="pauseAnimation">
+          <div class="pause-icon"></div>
+          <div>暂停</div>
+        </div>
+        <!-- 继续播放 -->
+        <div class="control-contanier-btn" @click="resumeAnimation">
+          <div class="resume-icon"></div>
+          <div>继续</div>
+        </div>
+        <!-- 停止 -->
+        <!-- <div class="control-contanier-btn" @click="stopAnimation">
+          <div class="stop-icon"></div>
+          <div>停止</div>
+        </div> -->
+      </div>
+      <!-- table轨迹列表 -->
+      <div class="table-container">
+        <BasicTable @register="registerTable" />
+      </div>
+    </div>
   </div>
-  <div id="container"></div>
-  <!--悬浮-->
-  <FloatButton type="primary" @click="startAnimation" :style="{ right: '172px' }">
-    <template #icon>
-      <PlayCircleFilled />
-    </template>
-  </FloatButton>
-  <FloatButton type="primary" @click="pauseAnimation" :style="{ right: '124px' }">
-    <template #icon>
-      <PauseCircleFilled />
-    </template>
-  </FloatButton>
-  <FloatButton type="primary" @click="resumeAnimation" :style="{ right: '76px' }">
-    <template #icon>
-      <RightCircleFilled />
-    </template>
-  </FloatButton>
-  <FloatButton type="primary" @click="stopAnimation">
-    <template #icon>
-      <StopFilled />
-    </template>
-  </FloatButton>
 </template>
 
 <script setup lang="ts">
-  import { nextTick, onMounted, reactive, ref } from 'vue';
-  import { useScript } from '/@/hooks/web/useScript';
-  import energyCar from '/@/assets/icons/car.png';
-  import { FloatButton, SelectProps } from 'ant-design-vue';
-  import { PlayCircleFilled, PauseCircleFilled, RightCircleFilled, StopFilled } from '@ant-design/icons-vue';
-  import dayjs, { Dayjs } from 'dayjs';
+  import { nextTick, onMounted, reactive, ref, unref } from 'vue';
+  import deviceIcon from '/@/assets/icons/device_icon.jpg';
+  // import { FloatButton, SelectProps } from 'ant-design-vue';
+  // import { PlayCircleFilled, PauseCircleFilled, RightCircleFilled, StopFilled } from '@ant-design/icons-vue';
+  import { BasicForm, useForm } from '@/components/Form';
+  import AMapLoader from '@amap/amap-jsapi-loader';
+  import { BasicTable } from '/@/components/Table';
+  import { useListPage } from '/@/hooks/system/useListPage';
+  import { BasicColumn } from '/@/components/Table';
+  interface tableDataType {
+    lat: number;
+    lng: number;
+    index: number;
+  }
+  const tenantColumns: BasicColumn[] = [
+    {
+      title: '序号',
+      dataIndex: 'index',
+      width: 120,
+    },
+    // {
+    //   title: '设备编号',
+    //   dataIndex: 'name',
+    // },
+    {
+      title: '速度',
+      dataIndex: 'id',
+    },
+    {
+      title: '用户',
+      dataIndex: 'userName',
+    },
+    {
+      title: '经度',
+      dataIndex: 'lng',
+    },
+    {
+      title: '纬度',
+      dataIndex: 'lat',
+    },
+  ];
+  const tableData = ref<tableDataType[]>([]);
+  const { tableContext: tenantTableContext } = useListPage({
+    designScope: 'trajectory',
+    tableProps: {
+      title: '',
+      columns: tenantColumns,
+      showActionColumn: false, // 是否显示操作列
+      showTableSetting: false, // 是否显示表格设置
+      pagination: false, // 是否分页
+      dataSource: [],
+      scroll: { y: 155 },
+      // showIndexColumn: true,
+    },
+  });
+  const [registerTable, { setProps }] = tenantTableContext;
+  declare let AMap: any;
+  // 地图
+  let map: any = null;
+  //表单
+  const [registerForm] = useForm({
+    schemas: [
+      {
+        field: 'code',
+        component: 'Input',
+        label: '设备编号',
+        componentProps: {
+          disabled: true,
+        },
+      },
+      {
+        field: 'fieldTime',
+        component: 'RangePicker',
+        label: '设备运行时间',
+        componentProps: { valueType: 'Date', showTime: true, format: 'YYYY-MM-DD HH:mm:ss' },
+      },
+    ],
+    layout: 'inline',
+    submitButtonOptions: { text: '开始回放', preIcon: '' },
+  });
 
-  const options = ref<SelectProps['options']>([
-    { value: '苏FC1172', label: '苏FC1172' },
-    { value: '沪AH9D02', label: '沪AH9D02' },
-    { value: '苏FC1171', label: '苏FC1171' },
-    { value: '京AC3D06', label: '京AC3D06' },
-  ]);
-  const rangePresets = ref([
-    { label: 'Last 7 Days', value: [dayjs().add(-7, 'd'), dayjs()] },
-    { label: 'Last 14 Days', value: [dayjs().add(-14, 'd'), dayjs()] },
-    { label: 'Last 30 Days', value: [dayjs().add(-30, 'd'), dayjs()] },
-    { label: 'Last 90 Days', value: [dayjs().add(-90, 'd'), dayjs()] },
-  ]);
-  const handleChange = (value: string) => {
-    console.log(`selected ${value}`);
-  };
-  const handleBlur = () => {
-    console.log('blur');
-  };
-  const handleFocus = () => {
-    console.log('focus');
-  };
-  const filterOption = (input: string, option: any) => {
-    return option.value.toLowerCase().indexOf(input.toLowerCase()) >= 0;
-  };
+  const contorlType = ref('play');
 
-  const value = ref<string | undefined>('京AC3D06');
-
-  const A_MAP_URL = 'https://webapi.amap.com/maps?v=2.0&key=d6874c7d8796f5981096e880a2d0cee3';
-  const { toPromise } = useScript({ src: A_MAP_URL });
-
+  const aMapKey = import.meta.env.VITE_A_MAP_KEY;
+  var polyline;
   var marker,
     lineArr = [
       [116.478935, 39.997761],
@@ -124,65 +145,90 @@
       [116.484648, 39.999861],
     ];
 
+  // 搜索
+  const handleSubmit = (values) => {
+    console.log(values);
+  };
+
   async function initMap() {
-    await toPromise();
-    await nextTick();
-
-    const AMap = (window as any).AMap;
-
-    AMap.plugin('AMap.MoveAnimation', function () {
-      var map = new AMap.Map('container', {
-        resizeEnable: true,
-        center: [116.397428, 39.90923],
-        zoom: 13,
+    AMapLoader.load({
+      key: aMapKey,
+      version: '2.0', // 指定要加载的 JSAPI 的版本，缺省时默认为 1.4.15
+      plugins: ['AMap.MoveAnimation'], // 需要使用的的插件列表，如比例尺'AMap.Scale'等
+    }).then((AMap) => {
+      map = new AMap.Map('container', {
+        //设置地图容器id
+        zoom: 10, //初始化地图级别
+        // maxZoom: 14, // 设置最大层级
+        // zooms:[4,18],
+        //初始化地图中心点位置
+        center: lineArr[0],
       });
-
-      marker = new AMap.Marker({
-        map: map,
-        position: [116.478935, 39.997761],
-        icon: energyCar,
-        offset: new AMap.Pixel(-24, -24),
-        label: {
-          direction: 'top',
-          // offset: new AMap.Pixel(10, 0),  //设置文本标注偏移量
-          content: "<div class='info'>京AC3D06</div>", //设置文本标注内容
-        },
-      });
-
-      // 绘制轨迹
-      var polyline = new AMap.Polyline({
-        map: map,
-        path: lineArr,
-        showDir: true,
-        strokeColor: '#28F', //线颜色
-        // strokeOpacity: 1,     //线透明度
-        strokeWeight: 6, //线宽
-        // strokeStyle: "solid"  //线样式
-      });
-
+      // 添加标记点
+      addMarker();
+      // 添加轨迹
+      addPolyline();
       marker.on('moving', function (e) {
-        polyline.setPath(e.passedPath);
+        // polyline.setPath(e.passedPath);
         map.setCenter(e.target.getPosition(), true);
+        tableData.value.unshift({
+          lng: e.target.getPosition().lng,
+          lat: e.target.getPosition().lat,
+          index: unref(tableData).length + 1,
+        });
+        setProps({
+          dataSource: unref(tableData),
+        });
       });
-
-      map.setFitView();
+      map.setFitView(null, false, [100, 240, 100, 100]);
     });
   }
 
+  // 添加标记点
+  const addMarker = () => {
+    marker = new AMap.Marker({
+      icon: deviceIcon,
+      position: lineArr[0],
+      offset: new AMap.Pixel(-16.5, -26),
+    });
+    map.add(marker);
+    // setTimeout(() => {
+    //   startAnimation();
+    // }, 1000);
+  };
+
+  const addPolyline = () => {
+    polyline = new AMap.Polyline({
+      map,
+      path: lineArr,
+      showDir: true,
+      strokeColor: '#4C90FA', //线颜色
+      strokeOpacity: 1, //线透明度
+      strokeWeight: 7, //线宽
+      strokeStyle: 'dashed', //线样式
+    });
+  };
+
   function startAnimation() {
+    contorlType.value = 'play';
+    setProps({
+      dataSource: [],
+    });
     marker.moveAlong(lineArr, {
       // 每一段的时长
-      duration: 500, //可根据实际采集时间间隔设置
+      duration: 1000, //可根据实际采集时间间隔设置
       // JSAPI2.0 是否延道路自动设置角度在 moveAlong 里设置
       autoRotation: true,
     });
   }
 
   function pauseAnimation() {
+    contorlType.value = 'pause';
     marker.pauseMove();
   }
 
   function resumeAnimation() {
+    contorlType.value = 'resume';
     marker.resumeMove();
   }
 
@@ -190,39 +236,47 @@
     marker.stopMove();
   }
 
-  const onRangeChange = (value: [Dayjs, Dayjs], dateString: [string, string]) => {
-    console.log('Selected Time: ', value);
-    console.log('Formatted Selected Time: ', dateString);
-  };
-
-  const onRangeOk = (value: [Dayjs, Dayjs]) => {
-    console.log('onOk: ', value);
-  };
-
-  //-----自定义查询----begin--------
-  const formElRef = ref();
-  const labelCol = reactive({
-    xs: { span: 24 },
-    sm: { span: 7 },
-  });
-  const wrapperCol = reactive({
-    xs: { span: 24 },
-    sm: { span: 16 },
-  });
-  const queryParam = reactive({
-    carId: '京AC3D06',
-    rangeTime: [dayjs().add(-1, 'd'), dayjs()],
-  });
-
   onMounted(() => {
     initMap();
   });
 </script>
 
 <style lang="less" scoped>
-  .jeecg-basic-table-form-container {
-    height: 60px;
-    padding: 10px 6px;
+  .active-btn {
+    .play-icon {
+      background: url(@/assets/images/play_active.png) no-repeat;
+      background-size: 100% 100%;
+      width: 0.16rem;
+      height: 0.2rem;
+    }
+    .pause-icon {
+      background: url(@/assets/images/pause_active.png) no-repeat;
+      background-size: 100% 100%;
+      width: 0.16rem;
+      height: 0.19rem;
+    }
+    .resume-icon {
+      background: url(@/assets/images/resume_active.png) no-repeat;
+      background-size: 100% 100%;
+      width: 0.12rem;
+      height: 0.2rem;
+    }
+    .stop-icon {
+      background: url(@/assets/images/stop_active.png) no-repeat;
+      background-size: 100% 100%;
+      width: 0.22rem;
+      height: 0.22rem;
+    }
+  }
+  .track-container {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .basic-table-form-container {
+    // height: 60px;
+    padding: 26px 20px;
     background-color: #ffffff;
 
     .table-page-search-submitButtons {
@@ -231,9 +285,105 @@
       white-space: nowrap;
     }
   }
+  :deep(.amap-markers) {
+    .amap-icon {
+      width: 0.35rem !important;
+      height: 0.35rem !important;
+      img {
+        height: 100%;
+        width: 100%;
+      }
+    }
+  }
 
+  .map-container {
+    flex: 1;
+    position: relative;
+  }
   #container {
+    // height: calc(100vh - 60px);
+    flex: 1;
     height: 100%;
+    // height: 100vh;
     width: 100%;
+  }
+  .control-contanier {
+    position: absolute;
+    right: 0.28rem;
+    top: 0.28rem;
+    &-btn {
+      background: #ffffff;
+      border-radius: 0.08rem;
+      padding: 0.12rem 0 0.05rem 0;
+      width: 0.52rem;
+      height: 0.64rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.1rem;
+      cursor: pointer;
+      .play-icon {
+        background: url(@/assets/images/play.png) no-repeat;
+        background-size: 100% 100%;
+        width: 0.16rem;
+        height: 0.2rem;
+      }
+      .pause-icon {
+        background: url(@/assets/images/pause.png) no-repeat;
+        background-size: 100% 100%;
+        width: 0.16rem;
+        height: 0.19rem;
+      }
+      .resume-icon {
+        background: url(@/assets/images/resume.png) no-repeat;
+        background-size: 100% 100%;
+        width: 0.12rem;
+        height: 0.2rem;
+      }
+      .stop-icon {
+        background: url(@/assets/images/stop.png) no-repeat;
+        background-size: 100% 100%;
+        width: 0.22rem;
+        height: 0.22rem;
+      }
+      > div {
+        font-size: 0.16rem;
+        line-height: 0.21rem;
+        color: #666666;
+      }
+      &:hover {
+        background: @primary-color;
+        box-shadow: 0px 2px 8px 0px rgba(153, 153, 153, 0.45);
+        > div {
+          color: #ffffff;
+        }
+        .active-btn;
+      }
+    }
+  }
+  .table-container {
+    position: absolute;
+    bottom: 0.2rem;
+    // width: 100%;
+    left: 0.2rem;
+    right: 0.2rem;
+    :deep(.@{namespace}-basic-table-form-container) {
+      padding: 0;
+    }
+    :deep(.ant-table-wrapper) {
+      box-shadow: 0px 4px 10px 0px rgba(123, 153, 172, 0.3);
+      border-radius: 10px 10px 10px 10px;
+      overflow: hidden;
+
+      .ant-table-tbody {
+        .ant-table-measure-row + .ant-table-row {
+          color: red;
+          td {
+            color: #f56c6c;
+          }
+        }
+      }
+    }
   }
 </style>

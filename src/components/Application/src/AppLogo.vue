@@ -1,8 +1,8 @@
 <template>
   <div class="anticon" :class="getAppLogoClass" @click="goHome">
-    <img src="../../../assets/images/logo.png" style="width: 40px; height: 36px" />
+    <img src="../../../assets/images/logo.png" style="width: 0.4rem; height: 0.36rem" />
     <div class="ml-2 truncate md:opacity-100" :class="getTitleClass" v-show="showTitle">
-      <img src="../../../assets/images/logo-title.png" style="width: 126px; height: 21px; margin-left: 10px" />
+      <img src="../../../assets/images/logo-title.png" style="width: 1.35rem; height: 0.21rem; margin-left: 0.1rem" />
     </div>
   </div>
 </template>

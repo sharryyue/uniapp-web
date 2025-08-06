@@ -2,7 +2,7 @@
   <div :class="prefixCls">
     <Badge :count="count" :overflowCount="9" :offset="[-4, 10]" :numberStyle="numberStyle" @click="clickBadge">
       <!-- <BellOutlined /> -->
-      <img src="@/assets/images/bell.png" alt="" style="width: 36px; height: 36px" />
+      <img src="@/assets/images/bell.png" alt="" style="width: 0.37rem; height: 0.37rem" />
     </Badge>
 
     <DynamicNotice ref="dynamicNoticeRef" v-bind="dynamicNoticeProps" />

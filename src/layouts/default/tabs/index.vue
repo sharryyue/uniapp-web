@@ -44,8 +44,8 @@
                 ></path>
               </svg>
             </a-tooltip> -->
-            <img src="@/assets/images/ai.png" alt="logo" style="width: 18px; height: 16px; margin: 0 7px 0 18px" />
-            <span style="font-size: 14px; color: #666666">AI助手</span>
+            <img src="@/assets/images/ai.png" alt="logo" style="width: 0.18rem; height: 0.16rem; margin: 0 0.07rem 0 0.18rem" />
+            <span style="font-size: 0.16rem; color: #666666">AI助手</span>
           </router-link>
         </div>
       </template>

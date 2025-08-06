@@ -95,7 +95,7 @@
     background-color: @content-bg;
     flex-direction: column;
     // padding: 30px 28px 23px 29px;
-    padding: 20px;
+    padding: 0.2rem;
 
     > .ant-layout {
       height: 100%;

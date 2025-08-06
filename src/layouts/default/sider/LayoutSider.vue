@@ -6,7 +6,7 @@
     breakpoint="lg"
     collapsible
     :class="getSiderClass"
-    :width="getMenuWidth"
+    :width="`${getMenuWidth / 100}rem`"
     :collapsed="getCollapsed"
     :collapsedWidth="getCollapsedWidth"
     :theme="getMenuTheme"
@@ -92,7 +92,7 @@
       });
 
       const getHiddenDomStyle = computed((): CSSProperties => {
-        const width = `${unref(getRealWidth)}px`;
+        const width = `${unref(getRealWidth) / 100}rem`;
         return {
           width: width,
           overflow: 'hidden',
@@ -100,7 +100,7 @@
           maxWidth: width,
           minWidth: width,
           transition: 'all 0.2s',
-          marginRight: '20px',
+          marginRight: '0.2rem',
         };
       });
 
@@ -142,9 +142,9 @@
 
     &--fixed {
       position: fixed !important;
-      top: 116px;
-      left: 20px;
-      height: calc(100% - 137px);
+      top: 1.08rem;
+      left: 0.2rem;
+      height: calc(100% - 1.28rem);
     }
 
     &--mobile {

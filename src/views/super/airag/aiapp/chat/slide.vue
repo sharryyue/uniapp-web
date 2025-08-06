@@ -91,7 +91,7 @@
     props.dataSource.history.unshift({ title: '新建聊天', id: uuid, isEdit: false, disabled: true });
     // 新建第一个(需要高亮选中)
     props.dataSource.active = uuid;
-    emit('click', "新建聊天", 0);
+    emit('click', '新建聊天', 0);
   };
   // 切换聊天
   const handleToggleChat = (item, index) => {
@@ -150,17 +150,20 @@
       } else {
         //  删没了（删除了最后一个）
         props.dataSource.active = null;
-        emit('click', "", -1);
+        emit('click', '', -1);
       }
     }
     //update-begin---author:wangshuai---date:2025-03-12---for:【QQYUN-11560】新建聊天内容为空，无法删除---
-    if(data.disabled){
+    if (data.disabled) {
       return;
     }
     //update-end---author:wangshuai---date:2025-03-12---for:【QQYUN-11560】新建聊天内容为空，无法删除---
-    defHttp.delete({
-      url: '/airag/chat/conversation/' + data.id,
-    },{ isTransformResponse: false });
+    defHttp.delete(
+      {
+        url: '/airag/chat/conversation/' + data.id,
+      },
+      { isTransformResponse: false }
+    );
   }
 
   /**
@@ -240,11 +243,11 @@
   }
   .list {
     width: 100%;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
-    border-radius: 0.375rem;
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
+    padding-left: 0.15rem;
+    padding-right: 0.15rem;
+    border-radius: 0.19rem;
     border-width: 1px;
     cursor: pointer;
     margin-bottom: 10px;

@@ -1300,8 +1300,10 @@ button::-moz-focus-inner {
           margin-inline-end: 0;
   -webkit-margin-start: 0;
           margin-inline-start: 0;
-  -webkit-padding-start: 2.5rem;
-          padding-inline-start: 2.5rem;
+  /* -webkit-padding-start: 2.5rem;
+          padding-inline-start: 2.5rem; */
+  -webkit-padding-start: 0.53rem;
+  padding-inline-start: 0.53rem;
 }
 .tox .tox-dialog__body-content .tox-form__group h1 {
   color: rgba(84, 111, 94, 0.85);
@@ -1310,7 +1312,7 @@ button::-moz-focus-inner {
   font-weight: normal;
   letter-spacing: normal;
   margin-bottom: 10px;
-  margin-top: 2rem;
+  margin-top: 0.45rem;
   text-transform: none;
 }
 .tox .tox-dialog__body-content .tox-form__group h2 {
@@ -1320,7 +1322,7 @@ button::-moz-focus-inner {
   font-weight: normal;
   letter-spacing: normal;
   margin-bottom: 10px;
-  margin-top: 2rem;
+  margin-top: 0.45rem;
   text-transform: none;
 }
 .tox .tox-dialog__body-content .tox-form__group p {
@@ -2297,7 +2299,7 @@ body.tox-dialog__disable-scroll {
   margin: 0;
 }
 .tox .tox-notification__body > * + * {
-  margin-top: 1rem;
+  margin-top: 0.2rem
 }
 .tox .tox-notification__icon {
   -ms-grid-row-align: center;

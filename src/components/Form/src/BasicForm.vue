@@ -357,20 +357,37 @@
           margin: 0 6px 0 2px;
         }
       }
-
+      &-row {
+        display: flex;
+        align-items: center;
+      }
+      &-control {
+        // margin-top: 4px;
+        .ant-input-affix-wrapper,
+        .ant-picker {
+          padding: 0.06rem 0.11rem !important;
+        }
+        .ant-select-selector {
+          height: 0.39rem !important;
+          line-height: 0.39rem !important;
+          font-size: 0.16rem;
+          display: flex;
+          align-items: center;
+        }
+        input {
+          // padding: 3.5px 11px;
+          font-size: 0.16rem;
+        }
+        .ant-btn {
+          height: 0.39rem;
+        }
+      }
       &-with-help {
         margin-bottom: 0;
       }
-      // update-begin--author:liaozhiyang---date:20240514---for：【QQYUN-9241】form表单上下间距大点
-      //&:not(.ant-form-item-with-help) {
-      //  margin-bottom: 24px;
-      //}
-      // update-begin--author:liaozhiyang---date:20240514---for：【QQYUN-9241】form表单上下间距大点
-      // update-begin--author:liaozhiyang---date:20240620---for：【TV360X-1420】校验时闪动
       &-has-error {
         margin-bottom: 24px;
       }
-      // update-end--author:liaozhiyang---date:20240620---for：【TV360X-1420】校验时闪动
       &.suffix-item {
         .ant-form-item-children {
           display: flex;
@@ -387,6 +404,14 @@
           line-height: 1;
           align-items: center;
         }
+      }
+    }
+    .ant-form-item-label > label {
+      font-size: 0.18rem;
+      padding-right: 0.24rem;
+
+      &::after {
+        display: none !important;
       }
     }
     /*【美化表单】form的字体改小一号*/
@@ -413,7 +438,7 @@
 
     &--compact {
       .ant-form-item {
-        margin-bottom: 8px !important;
+        margin-bottom: 0.2rem !important;
       }
     }
     // update-begin--author:liaozhiyang---date:20231017---for：【QQYUN-6566】BasicForm支持一行显示(inline)
