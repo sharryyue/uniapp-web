@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-0.64">
     <!--定义表格-->
     <BasicTable @register="registerTable">
       <!-- 搜索区域插槽自定义查询 -->

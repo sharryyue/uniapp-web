@@ -1,6 +1,6 @@
 <template>
   <PageWrapper title="旋转校验示例">
-    <div class="flex justify-center p-4 items-center bg-gray-700">
+    <div class="flex justify-center p-0.64 items-center bg-gray-700">
       <RotateDragVerify :src="img" ref="el" @success="handleSuccess" />
     </div>
   </PageWrapper>

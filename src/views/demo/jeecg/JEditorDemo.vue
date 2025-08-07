@@ -1,6 +1,6 @@
 <template>
-  <div class="p-4">
-    <div class="p-4 bg-white">
+  <div class="p-0.64">
+    <div class="p-0.64 bg-white">
       <a-button-group class="j-table-operator">
         <a-button type="primary" @click="setDis(0)">启用</a-button>
         <a-button type="primary" @click="setDis(1)">禁用</a-button>

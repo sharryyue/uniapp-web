@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-0.64">
     <a-card>
       <!-- Redis 信息实时监控 -->
       <a-row :gutter="8">

@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-0.64">
     <a-card :bordered="false" style="height: 100%">
       <a-tabs v-model:activeKey="activeKey" animated @change="tabChange">
         <a-tab-pane key="bar" tab="柱状图">

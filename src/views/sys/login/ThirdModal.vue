@@ -21,7 +21,7 @@
 
   <!-- 第三方登录绑定手机号 -->
   <a-modal title="绑定手机号" v-model:open="bindingPhoneModal" :maskClosable="false">
-    <Form class="p-4 enter-x" style="margin: 15px 10px">
+    <Form class="p-0.64 enter-x" style="margin: 15px 10px">
       <FormItem class="enter-x">
         <a-input size="large" placeholder="请输入手机号" v-model:value="thirdPhone" class="fix-auto-fill">
           <template #prefix>

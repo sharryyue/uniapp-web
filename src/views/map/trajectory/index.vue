@@ -46,12 +46,16 @@
   import { BasicTable } from '/@/components/Table';
   import { useListPage } from '/@/hooks/system/useListPage';
   import { BasicColumn } from '/@/components/Table';
+  import { useRoute } from 'vue-router';
+
   interface tableDataType {
     lat: number;
     lng: number;
     index: number;
   }
-  const tenantColumns: BasicColumn[] = [
+  declare let AMap: any;
+  const route = useRoute();
+  const tableColumns: BasicColumn[] = [
     {
       title: '序号',
       dataIndex: 'index',
@@ -83,21 +87,20 @@
     designScope: 'trajectory',
     tableProps: {
       title: '',
-      columns: tenantColumns,
+      columns: tableColumns,
       showActionColumn: false, // 是否显示操作列
       showTableSetting: false, // 是否显示表格设置
       pagination: false, // 是否分页
       dataSource: [],
-      scroll: { y: 155 },
+      scroll: { y: 180 },
       // showIndexColumn: true,
     },
   });
   const [registerTable, { setProps }] = tenantTableContext;
-  declare let AMap: any;
   // 地图
   let map: any = null;
   //表单
-  const [registerForm] = useForm({
+  const [registerForm, { setFieldsValue }] = useForm({
     schemas: [
       {
         field: 'code',
@@ -150,7 +153,7 @@
     console.log(values);
   };
 
-  async function initMap() {
+  const initMap = () => {
     AMapLoader.load({
       key: aMapKey,
       version: '2.0', // 指定要加载的 JSAPI 的版本，缺省时默认为 1.4.15
@@ -178,11 +181,12 @@
         });
         setProps({
           dataSource: unref(tableData),
+          scroll: { y: 120 },
         });
       });
       map.setFitView(null, false, [100, 240, 100, 100]);
     });
-  }
+  };
 
   // 添加标记点
   const addMarker = () => {
@@ -213,6 +217,7 @@
     contorlType.value = 'play';
     setProps({
       dataSource: [],
+      scroll: { y: 180 },
     });
     marker.moveAlong(lineArr, {
       // 每一段的时长
@@ -238,6 +243,9 @@
 
   onMounted(() => {
     initMap();
+    setFieldsValue({
+      code: route.query.code,
+    });
   });
 </script>
 

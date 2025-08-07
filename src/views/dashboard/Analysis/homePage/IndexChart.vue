@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-0.64">
     <ChartGroupCard class="enter-y" :loading="loading" type="chart" />
     <SaleTabCard class="!my-4 enter-y" :loading="loading" />
     <a-row>
@@ -80,7 +80,7 @@
 </script>
 
 <style lang="less" scoped>
-   .infoArea {
+  .infoArea {
     display: flex;
     justify-content: space-between;
     padding: 0 10%;

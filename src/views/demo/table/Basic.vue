@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-0.64">
     <BasicTable
       title="基础示例"
       titleHelpMessage="温馨提醒"

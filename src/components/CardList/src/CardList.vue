@@ -1,6 +1,6 @@
 <template>
   <div class="p-2">
-    <div class="bg-white mb-2 p-4">
+    <div class="bg-white mb-2 p-0.64">
       <BasicForm @register="registerForm" />
     </div>
     {{ sliderProp.width }}

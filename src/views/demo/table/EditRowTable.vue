@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-0.64">
     <BasicTable @register="registerTable" @edit-change="onEditChange">
       <template #action="{ record, column }">
         <TableAction :actions="createActions(record, column)" />

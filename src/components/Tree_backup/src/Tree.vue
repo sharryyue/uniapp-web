@@ -193,7 +193,7 @@
         searchState.searchData = filter(
           unref(treeDataRef),
           (node) => {
-            const result = filterFn ? filterFn(searchValue, node, unref(getReplaceFields)) : node[titleField]?.includes(searchValue) ?? false;
+            const result = filterFn ? filterFn(searchValue, node, unref(getReplaceFields)) : (node[titleField]?.includes(searchValue) ?? false);
             if (result) {
               searchKeys.push(node[keyField]);
             }
@@ -341,7 +341,7 @@
             <Tree.TreeNode {...propsData} node={toRaw(item)} key={get(item, keyField)}>
               {{
                 title: () => (
-                  <span class={`${prefixCls}-title pl-2`} onclick={handleClickNode.bind(null, item[keyField], item[childrenField])}>
+                  <span class={`${prefixCls}-title pl-0.32`} onclick={handleClickNode.bind(null, item[keyField], item[childrenField])}>
                     {slots?.title ? (
                       getSlot(slots, 'title', item)
                     ) : (

@@ -1,10 +1,10 @@
 <template>
-  <a-row :class="['p-4', `${prefixCls}--box`]" type="flex" :gutter="10" style="max-height: 800px">
+  <a-row :class="['p-0.64', `${prefixCls}--box`]" type="flex" :gutter="10" style="max-height: 800px">
     <a-col :xl="6" :lg="24" :md="24" style="margin-bottom: 10px">
       <DepartLeftTree ref="leftTree" @select="onTreeSelect" />
     </a-col>
     <a-col :xl="18" :lg="24" :md="24" style="margin-bottom: 10px">
-      <div style="height: 100%;" class="address-book">
+      <div style="height: 100%" class="address-book">
         <!--引用表格-->
         <BasicTable @register="registerTable">
           <template #post="{ text }">

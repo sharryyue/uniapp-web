@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-0.64">
     <template v-for="src in imgList" :key="src">
       <img :src="src" v-show="false" />
     </template>

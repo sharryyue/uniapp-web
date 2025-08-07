@@ -1,5 +1,5 @@
 <template>
-  <a-row :class="['p-4', `${prefixCls}--box`]" :gutter="10">
+  <a-row :class="['p-0.64', `${prefixCls}--box`]" :gutter="10">
     <a-col :xl="6" :lg="8" :md="10" :sm="24" style="flex: 1">
       <a-card :bordered="false" style="height: 100%">
         <DepartTree @select="onTreeSelect" />

@@ -1,5 +1,5 @@
 <template>
-  <Form class="p-4 enter-x" :model="formData" :rules="getFormRules" ref="formRef">
+  <Form class="p-0.64 enter-x" :model="formData" :rules="getFormRules" ref="formRef">
     <FormItem name="mobile" class="enter-x">
       <Input size="large" v-model:value="formData.mobile" :placeholder="t('sys.login.mobile')" />
     </FormItem>

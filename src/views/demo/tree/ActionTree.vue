@@ -1,5 +1,5 @@
 <template>
-  <PageWrapper title="Tree函数操作示例" contentBackground contentClass="p-4">
+  <PageWrapper title="Tree函数操作示例" contentBackground contentClass="p-0.64">
     <div class="mb-4">
       <a-button @click="expandAll(true)" class="mr-2"> 展开全部 </a-button>
       <a-button @click="expandAll(false)" class="mr-2"> 折叠全部 </a-button>

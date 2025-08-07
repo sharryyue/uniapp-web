@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-0.64">
     <BasicTable @register="registerTable" :dataSource="dataSource" @change="handlerTableChange">
       <template #tableTitle>
         <div slot="message">
@@ -38,7 +38,7 @@
   });
 
   function loadDate() {
-    getActuatorList(query.value,order.value).then((res) => {
+    getActuatorList(query.value, order.value).then((res) => {
       let filterData = [];
       for (let d of res.traces) {
         if (d.request.method !== 'OPTIONS' && d.request.uri.indexOf('httptrace') === -1) {

@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-0.64">
     <BasicTable @register="register">
       <template #toolbar>
         <a-button type="primary" @click="expandAll">展开全部</a-button>

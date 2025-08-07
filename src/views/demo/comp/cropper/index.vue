@@ -5,7 +5,7 @@
     </CollapseContainer>
 
     <CollapseContainer title="矩形裁剪" class="my-4">
-      <div class="container p-4">
+      <div class="container p-0.64">
         <div class="cropper-container mr-10">
           <CropperImage ref="refCropper" :src="img" @cropend="handleCropend" style="width: 40vw" />
         </div>
@@ -15,7 +15,7 @@
     </CollapseContainer>
 
     <CollapseContainer title="圆形裁剪">
-      <div class="container p-4">
+      <div class="container p-0.64">
         <div class="cropper-container mr-10">
           <CropperImage ref="refCropper" :src="img" @cropend="handleCircleCropend" style="width: 40vw" circled />
         </div>

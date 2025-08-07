@@ -195,6 +195,7 @@
   @detail-header-height: 40px;
   @prefix-cls: ~'@{namespace}-basic-drawer';
   @prefix-cls-detail: ~'@{namespace}-basic-drawer__detail';
+  @prefix-cls-table: ~'@{namespace}-basic-table-form-container';
 
   .@{prefix-cls} {
     .ant-drawer-wrapper-body {
@@ -250,5 +251,9 @@
     .ant-drawer-body {
       height: calc(100% - @detail-header-height);
     }
+  }
+
+  .@{prefix-cls-table} {
+    padding: 0 !important;
   }
 </style>

@@ -1,16 +1,16 @@
 <template>
   <PageWrapper title="拖动校验示例">
-    <div class="flex justify-center p-4 items-center bg-gray-700">
+    <div class="flex justify-center p-0.64 items-center bg-gray-700">
       <BasicDragVerify ref="el1" @success="handleSuccess" />
       <a-button type="primary" class="ml-2" @click="handleBtnClick(el1)"> 还原 </a-button>
     </div>
 
-    <div class="flex justify-center p-4 items-center bg-gray-700">
+    <div class="flex justify-center p-0.64 items-center bg-gray-700">
       <BasicDragVerify ref="el2" @success="handleSuccess" circle />
       <a-button type="primary" class="ml-2" @click="handleBtnClick(el2)"> 还原 </a-button>
     </div>
 
-    <div class="flex justify-center p-4 items-center bg-gray-700">
+    <div class="flex justify-center p-0.64 items-center bg-gray-700">
       <BasicDragVerify
         ref="el3"
         @success="handleSuccess"
@@ -23,7 +23,7 @@
       <a-button type="primary" class="ml-2" @click="handleBtnClick(el3)"> 还原 </a-button>
     </div>
 
-    <div class="flex justify-center p-4 items-center bg-gray-700">
+    <div class="flex justify-center p-0.64 items-center bg-gray-700">
       <BasicDragVerify ref="el4" @success="handleSuccess">
         <template #actionIcon="isPassing">
           <BugOutlined v-if="isPassing" />
@@ -33,7 +33,7 @@
       <a-button type="primary" class="ml-2" @click="handleBtnClick(el4)"> 还原 </a-button>
     </div>
 
-    <div class="flex justify-center p-4 items-center bg-gray-700">
+    <div class="flex justify-center p-0.64 items-center bg-gray-700">
       <BasicDragVerify ref="el5" @success="handleSuccess">
         <template #text="isPassing">
           <div v-if="isPassing">

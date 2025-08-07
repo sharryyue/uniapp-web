@@ -1,6 +1,6 @@
 <template>
   <!--引用表格-->
-  <div class="p-4">
+  <div class="p-0.64">
     <BasicTable @register="registerTable">
       <template #bodyCell="{ column, text }">
         <template v-if="column.dataIndex === 'name'">

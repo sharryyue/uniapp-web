@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-0.64">
     <ChartGroupCard class="enter-y" :loading="loading" type="bdc" />
     <BdcTabCard class="!my-4 enter-y" :loading="loading" />
     <a-row>
@@ -150,8 +150,9 @@
 
 <style lang="less" scoped>
   .ant-table-wrapper {
-    :deep(.ant-table){
-      td,th {
+    :deep(.ant-table) {
+      td,
+      th {
         padding: 10px;
       }
     }

@@ -1,7 +1,7 @@
 <template>
   <PageWrapper title="WebSocket 示例">
     <div class="flex">
-      <div class="w-1/3 bg-white p-4">
+      <div class="w-1/3 bg-white p-0.64">
         <div class="flex items-center">
           <span class="text-lg font-medium mr-4"> 连接状态: </span>
           <Tag :color="getTagColor">{{ status }}</Tag>
@@ -24,7 +24,7 @@
         <a-button type="primary" block class="mt-4" :disabled="!getIsOpen" @click="handlerSend"> 发送 </a-button>
       </div>
 
-      <div class="w-2/3 bg-white ml-4 p-4">
+      <div class="w-2/3 bg-white ml-4 p-0.64">
         <span class="text-lg font-medium mr-4"> 消息记录: </span>
         <hr class="my-4" />
 
