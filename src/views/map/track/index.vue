@@ -3,7 +3,7 @@
     <div class="map-container">
       <div id="container"></div>
       <!-- table轨迹列表 -->
-      <div class="table-container">
+      <div class="table-container" ref="tableRef">
         <BasicTable @register="registerTable" />
       </div>
     </div>
@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-  import { onMounted, ref, unref } from 'vue';
+  import { onMounted, ref, unref, onBeforeUnmount } from 'vue';
   import deviceIcon from '/@/assets/icons/device_icon.jpg';
   import AMapLoader from '@amap/amap-jsapi-loader';
   import { BasicTable } from '/@/components/Table';
@@ -54,8 +54,10 @@
     },
   ];
   const tableData = ref<tableDataType[]>([]);
+  const tableRef = ref<HTMLElement | null>(null);
+  const rect = ref<any>(null);
   const { tableContext: tenantTableContext } = useListPage({
-    designScope: 'trajectory',
+    designScope: 'track',
     tableProps: {
       title: '',
       columns: tableColumns,
@@ -72,28 +74,12 @@
   let map: any = null;
   const aMapKey = import.meta.env.VITE_A_MAP_KEY;
   var polyline;
-  var marker,
-    lineArr = [
-      [116.478935, 39.997761],
-      [116.478939, 39.997825],
-      [116.478912, 39.998549],
-      [116.478912, 39.998549],
-      [116.478998, 39.998555],
-      [116.478998, 39.998555],
-      [116.479282, 39.99856],
-      [116.479658, 39.998528],
-      [116.480151, 39.998453],
-      [116.480784, 39.998302],
-      [116.480784, 39.998302],
-      [116.481149, 39.998184],
-      [116.481573, 39.997997],
-      [116.481863, 39.997846],
-      [116.482072, 39.997718],
-      [116.482362, 39.997718],
-      [116.483633, 39.998935],
-      [116.48367, 39.998968],
-      [116.484648, 39.999861],
-    ];
+  let marker = null as any;
+  let point = [116.478935, 39.997761];
+  let currentPoint = point;
+  let passedPath = [point];
+  //地图移动
+  let mapMoveFlag = false;
 
   const initMap = () => {
     AMapLoader.load({
@@ -103,27 +89,50 @@
     }).then((AMap) => {
       map = new AMap.Map('container', {
         //设置地图容器id
-        zoom: 10, //初始化地图级别
+        zoom: 16, //初始化地图级别
         // maxZoom: 14, // 设置最大层级
         // zooms:[4,18],
         //初始化地图中心点位置
-        center: lineArr[0],
+        center: point,
       });
       // 添加标记点
       addMarker();
+      // 添加线条
+      polyline = new AMap.Polyline({
+        map,
+        strokeColor: '#4C90FA', //线颜色
+        strokeOpacity: 1, //线透明度
+        strokeWeight: 7, //线宽
+        strokeStyle: 'dashed',
+      });
+      // 监听marker移动
       marker.on('moving', function (e) {
+        // console.log(e);
         // polyline.setPath(e.passedPath);
-        map.setCenter(e.target.getPosition(), true);
+        // map.setCenter(e.target.getPosition(), true);
+
         tableData.value.unshift({
           lng: e.target.getPosition().lng,
           lat: e.target.getPosition().lat,
           index: unref(tableData).length + 1,
         });
+        // TODO 这边需要重新计算一下高度
+        rect.value = tableRef.value?.getBoundingClientRect();
         setProps({
           dataSource: unref(tableData),
           scroll: { y: 120 },
         });
       });
+      // 监听地图移动
+      map.on('movestart', function () {
+        mapMoveFlag = true;
+      });
+      map.on('moveend', function () {
+        setTimeout(() => {
+          mapMoveFlag = false;
+        }, 1000);
+      });
+
       map.setFitView(null, false, [100, 240, 100, 100]);
     });
   };
@@ -132,17 +141,95 @@
   const addMarker = () => {
     marker = new AMap.Marker({
       icon: deviceIcon,
-      position: lineArr[0],
+      position: point,
       offset: new AMap.Pixel(-16.5, -26),
     });
     map.add(marker);
-    // setTimeout(() => {
-    //   startAnimation();
-    // }, 1000);
   };
 
+  // 判断marker是否在视图中
+  const isMarkerInView = () => {
+    const viewportBounds = map.getBounds(); // 获取当前视图的经纬度范围
+    const markerPosition = marker.getPosition(); // 获取marker的经纬度
+    const pixel = map.lngLatToContainer(markerPosition);
+    const { y, height } = unref(rect);
+    // 底部table
+    return pixel.y < y - height && viewportBounds.contains(markerPosition); // 判断marker是否在范围内
+  };
+
+  // 计算两个坐标点之间的插值点（线性插值）
+  const getIntermediatePoint = (startLat, startLng, endLat, endLng, progress) => {
+    return {
+      latitude: startLat + (endLat - startLat) * progress,
+      longitude: startLng + (endLng - startLng) * progress,
+    };
+  };
+  // 计算角度
+  const getRotationAngle = (startLat, startLng, endLat, endLng) => {
+    // 将经纬度转换为弧度
+    const lat1 = (startLat * Math.PI) / 180;
+    const lat2 = (endLat * Math.PI) / 180;
+    const lng = ((endLng - startLng) * Math.PI) / 180;
+
+    // 使用球面三角公式计算
+    const y = Math.sin(lng) * Math.cos(lat2);
+    const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(lng);
+    const θ = Math.atan2(y, x);
+
+    // 将弧度转换为0-360度的角度
+    return ((θ * 180) / Math.PI + 360) % 360;
+  };
+  // 当收到新坐标时，启动动画逐帧更新位置
+  const startMoveAnimation = (newLat, newLng) => {
+    const duration = 1000; // 动画时长（毫秒）
+    const startTime = Date.now();
+    const pos = marker.getPosition();
+    const startLat = pos.lat;
+    const startLng = pos.lng;
+
+    const animate = () => {
+      const now = Date.now();
+      const progress = Math.min((now - startTime) / duration, 1); // 计算进度 0~1
+
+      // 计算中间点
+      const point = getIntermediatePoint(startLat, startLng, newLat, newLng, progress);
+
+      // 计算角度
+      const angle = getRotationAngle(startLat, startLng, newLat, newLng);
+
+      // 更新 Marker 位置
+      marker.setPosition([point.longitude, point.latitude]);
+      marker.setAngle(angle);
+
+      //   marker.moveTo([point.longitude, point.latitude]);
+      passedPath = passedPath.concat([[point.longitude, point.latitude]]);
+      polyline.setPath(passedPath);
+      // 继续动画直到完成
+      if (progress < 1) {
+        setTimeout(animate, 16);
+      }
+    };
+
+    animate();
+  };
+  let interval = null as any;
   onMounted(() => {
     initMap();
+    rect.value = tableRef.value?.getBoundingClientRect();
+    interval = setInterval(() => {
+      currentPoint = [currentPoint[0] - 0.0001, currentPoint[1] - 0.0001];
+      startMoveAnimation(currentPoint[1], currentPoint[0]);
+
+      const isInView = isMarkerInView();
+      console.log(isInView);
+      if (!isInView && !mapMoveFlag) {
+        map.setCenter(currentPoint);
+      }
+    }, 1000);
+  });
+  onBeforeUnmount(() => {
+    clearInterval(interval);
+    interval = null;
   });
 </script>
 

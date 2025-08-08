@@ -18,7 +18,7 @@ export function useTable(tableProps?: Props): [
   (instance: TableActionType, formInstance: UseTableMethod) => void,
   TableActionType & {
     getForm: () => FormActionType;
-  }
+  },
 ] {
   const tableRef = ref<Nullable<TableActionType>>(null);
   const loadedRef = ref<Nullable<boolean>>(false);
@@ -39,7 +39,7 @@ export function useTable(tableProps?: Props): [
     tableRef.value = instance;
     formRef.value = formInstance;
     // 设置表格属性 instance是table实例方法
-    console.log('register', tableProps)
+    console.log('register', tableProps);
     tableProps && instance.setProps(getDynamicProps(tableProps));
     loadedRef.value = true;
 
@@ -65,7 +65,7 @@ export function useTable(tableProps?: Props): [
     return table as TableActionType;
   }
 
-  function getTableRef(){
+  function getTableRef() {
     return tableRef;
   }
 
@@ -78,7 +78,7 @@ export function useTable(tableProps?: Props): [
       return await getTableInstance().reload(opt);
     },
     setProps: (props: Partial<BasicTableProps>) => {
-      console.log('setProps', props)
+      // console.log('setProps', props)
       getTableInstance().setProps(props);
     },
     redoHeight: () => {
@@ -165,7 +165,7 @@ export function useTable(tableProps?: Props): [
     },
     getTableRef: () => {
       return getTableRef();
-    }
+    },
   };
 
   return [register, methods];
