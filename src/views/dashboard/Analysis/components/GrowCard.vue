@@ -13,8 +13,8 @@
           <Tag :color="item.color">{{ item.action }}</Tag>
         </template>
 
-        <div class="py-4 px-4 flex justify-between">
-          <CountTo :startVal="1" :endVal="item.value" class="text-2xl" />
+        <div class="py-0.16 px-0.16 flex justify-between">
+          <CountTo :startVal="1" :endVal="item.value" class="text-1xl" />
           <Icon :icon="item.icon" :size="40" />
         </div>
       </Card>

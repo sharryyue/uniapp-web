@@ -1,46 +1,58 @@
 <template>
   <div class="device-manage flex">
-    <div class="device-manage-left pr-0.8">
-      <div class="device-status flex">
-        <div class="device-status-item flex-col all">
-          <div class="count">20</div>
+    <div class="device-manage-left">
+      <div class="device-status flex mr-0.8">
+        <div class="device-status-item flex-col all" @click="handleTabClick('all')">
+          <div class="count">{{ deviceCount.total }}</div>
           <div>全部</div>
         </div>
-        <div class="device-status-item flex-col online">
-          <div class="count">34</div>
+        <div class="device-status-item flex-col online" @click="handleTabClick('0')">
+          <div class="count">{{ deviceCount.online }}</div>
           <div>在线</div>
         </div>
         <div class="space"></div>
-        <div class="device-status-item flex flex-col outline">
-          <div class="count">12</div>
+        <div class="device-status-item flex flex-col outline" @click="handleTabClick('1')">
+          <div class="count">{{ deviceCount.offline }}</div>
           <div class="position-relative">离线<InfoCircleOutlined class="position-absolute right--0.8" /></div>
         </div>
+        <div :class="['active-line', `active-${status}`]"></div>
       </div>
-      <div class="search-box">
-        <a-input v-model:value="name" placeholder="设备名称">
+      <div class="search-box mr-0.8">
+        <a-input v-model:value="deviceCode" placeholder="设备名称" allow-clear>
           <template #prefix>
             <img src="@/assets/images/search.png" style="width: 0.15rem; height: 0.15rem" alt="" />
           </template>
           <template #suffix>
-            <a-button type="primary">搜索</a-button>
+            <a-button type="primary" @click="getDeviceListApi">搜索</a-button>
           </template>
         </a-input>
       </div>
-      <div class="search-list">
-        <a-tree checkable :tree-data="treeData" :defaultExpandAll="treeData.length">
+      <div class="search-list pr-0.8">
+        <a-tree
+          v-if="treeData.length"
+          checkable
+          :tree-data="treeData"
+          :defaultExpandAll="!!treeData.length"
+          :fieldNames="{ children: 'dataList', title: 'deviceCode', key: 'deviceCode' }"
+          @check="onCheck"
+        >
           <!-- <template #title0010><span style="color: #1890ff">sss</span></template> -->
           <template #title="scope">
             <template v-if="scope.class === 'first-level'">
-              {{ scope.title }}
+              {{ scope.deviceCode }}
             </template>
             <template v-else>
-              <div class="flex flex-justify-between">
-                <span style="flex: 1; padding-right: 0.1rem">{{ scope.title }}</span>
-                <span :class="['status', scope.status === 1 ? 'online' : 'offline']">{{ scope.status === 1 ? '在线' : '离线' }}</span>
+              <div class="flex flex-justify-between flex-items-center">
+                <span style="flex: 1; padding-right: 0.1rem">{{ scope.deviceCode }}</span>
+                <span :class="['status', scope.status === '0' ? 'online' : 'offline']">{{ scope.status === '0' ? '在线' : '离线' }}</span>
               </div>
             </template>
           </template>
         </a-tree>
+        <div v-else class="flex flex-col flex-items-center">
+          <img src="/@/assets/images/empty.png" alt="" />
+          <div class="empty-text">暂无数据</div>
+        </div>
       </div>
     </div>
     <div class="page-space"></div>
@@ -55,8 +67,8 @@
         <div class="device-info-title"> 设备详情 </div>
         <div class="device-info-content">
           <div class="device-info-btn">
-            <a-button type="primary" ghost class="mr-0.48" @click="handlePlay">轨迹回放</a-button>
-            <a-button type="primary" ghost>设备追踪</a-button>
+            <a-button type="primary" ghost class="mr-0.48" @click="handlePlay('trajectory')">轨迹回放</a-button>
+            <a-button type="primary" ghost @click="handlePlay('track')">设备追踪</a-button>
           </div>
           <div class="device-info-content-title">基本信息</div>
           <div class="device-info-content-item">
@@ -99,7 +111,7 @@
   </div>
 </template>
 <script lang="ts" setup>
-  import { ref, nextTick, unref, onMounted } from 'vue';
+  import { ref, nextTick, unref, onMounted, onBeforeUnmount } from 'vue';
   import { InfoCircleOutlined, UserOutlined } from '@ant-design/icons-vue';
   import { TreeDataItem } from 'ant-design-vue/es/tree/Tree';
   import AMapLoader from '@amap/amap-jsapi-loader';
@@ -110,12 +122,24 @@
   import { useListPage } from '/@/hooks/system/useListPage';
   import { BasicColumn } from '/@/components/Table';
   import { useRouter } from 'vue-router';
+  import { getDeviceList, OnOffLineCount } from '../map.api';
+  import { getTenantId } from '/@/utils/auth';
+  import mqtt from 'mqtt';
 
   interface tableDataType {
     lat: number;
     lng: number;
     index: number;
   }
+
+  interface deviceType {
+    id: string;
+    deviceCode: string;
+    latitude: string;
+    longitude: string;
+  }
+  const markers: any = [];
+  const status = ref<string>('all');
   const router = useRouter();
   // 选中设备列表
   const tableColumns: BasicColumn[] = [
@@ -126,7 +150,7 @@
     },
     // {
     //   title: '设备编号',
-    //   dataIndex: 'name',
+    //   dataIndex: 'deviceCode',
     // },
     {
       title: '速度',
@@ -145,7 +169,7 @@
       dataIndex: 'lat',
     },
   ];
-  const markerClick = ref(false);
+  const closeModal = ref(true);
   const tableData = ref<tableDataType[]>([]);
   const { tableContext: tenantTableContext } = useListPage({
     designScope: 'trajectory',
@@ -162,48 +186,23 @@
   });
   const [registerTable, { setProps }] = tenantTableContext;
   declare let AMap: any;
-  const name = ref<string>('');
+  const deviceCode = ref<string>('');
   const mapContanier = ref<HTMLElement | null>(null);
   // 设备列表
-  const treeData = ref<TreeDataItem[]>([
-    {
-      title: '南通星讯科技股份有限公司',
-      key: '0-0',
-      class: 'first-level',
-      children: [
-        {
-          title: '这是名称',
-          key: '0-0-0',
-          status: 2,
-        },
-        {
-          title: '这是名称',
-          key: '0-0-1',
-          status: 1,
-          // children: [{ key: '0-0-1-0', slots: { title: 'title0010' } }],
-          // children: [{ key: '0-0-1-0', slots: { title: 'title0010' } }],
-        },
-      ],
-    },
-    {
-      title: '南通迅海科技股份有限公司',
-      class: 'first-level',
-      key: '0-1',
-      children: [
-        {
-          title: '这是名称这是名称这是名称这是名称这是名称',
-          key: '0-1-0',
-          status: 1,
-        },
-        {
-          title: 'parent 1-1',
-          key: '0-1-1',
-          status: 2,
-          // children: [{ key: '0-1-1-0', slots: { title: 'title0010' } }],
-        },
-      ],
-    },
-  ]);
+  const treeData = ref<TreeDataItem[]>([]);
+  const deviceCount = ref<object>({});
+  // 设备详情
+  const deviceInfo = ref<deviceType>({ id: '', deviceCode: '', latitude: '', longitude: '' });
+
+  // mqtt
+  let client: any = null;
+  const MQTT_IP = import.meta.env.VITE_MQTT_HOST; //mqtt地址端口
+  const MQTT_OPTIONS = {
+    connectTimeout: 5000, //连接超时时间
+    clientId: new Date().getTime().toString(), //客户端id
+    clean: false,
+  };
+
   let map = null as any;
   const initMap = () => {
     AMapLoader.load({
@@ -217,47 +216,188 @@
         // maxZoom: 14, // 设置最大层级
         // zooms:[4,18],
         //初始化地图中心点位置
-        center: [120.864608, 31.327739],
+        // center: [120.864608, 31.327739],
       });
-      addMarkers();
+
+      // addMarker();
     });
   };
   // 添加标记点
-  const addMarkers = () => {
+  const addMarker = (item) => {
+    // 判断是否已经添加
+    const idx = markers.findIndex((node) => node.id === item.id);
+    if (idx > -1) {
+      return;
+    }
+    const { latitude, longitude } = item;
     const marker = new AMap.Marker({
       icon: '',
-      position: new AMap.LngLat(120.864608, 31.327739),
+      position: new AMap.LngLat(longitude, latitude),
       label: {
         direction: 'center',
         // offset: new AMap.Pixel(10, 0),  //设置文本标注偏移量
         content: `<div class='blinking'><img src='${faultIcon}' /></div>`,
       },
+      extData: {
+        item,
+      },
     });
-    marker.on('click', () => {
-      console.log('marker click');
-      markerClick.value = true;
+    marker.on('click', (e) => {
+      closeModal.value = false;
       showDeviceInfo.value = true;
+      // console.log(e.target.getExtData());
+      deviceInfo.value = e.target.getExtData().item;
     });
+    markers.push({
+      marker,
+      id: item.id,
+    });
+    // map.setFitView();
+    map.setCenter([longitude, latitude]);
     map.add(marker);
   };
-  onMounted(() => {
-    initMap();
-  });
+  // 删除marker
+  const removeMarker = (node) => {
+    // 判断是否是展开详情的marker 是的话就关闭marker详情
+    const { id } = unref(deviceInfo);
+    if (id && id === node.id) {
+      closeModal.value = true;
+    }
+    const idx = markers.findIndex((item) => item.id === node.id);
+    if (idx !== -1) {
+      markers[idx].marker.setMap(null);
+      markers.splice(idx, 1);
+    }
+  };
+
+  // 获取设备列表
+  const getDeviceListApi = () => {
+    return getDeviceList({ status: unref(status) === 'all' ? '' : unref(status), deviceCode: unref(deviceCode) }).then((res) => {
+      // const { result } = res;
+      treeData.value = handleTreeData(res);
+    });
+  };
+
+  // 获取在线离线设备
+  const OnOffLineCountApi = () => {
+    OnOffLineCount().then((res) => {
+      deviceCount.value = res;
+    });
+  };
+  // 选择设备
+  const onCheck = (checkedKeys, e) => {
+    closeModal.value = false;
+    // 取子集
+    const { checked, node } = e;
+    // 选中
+    const { dataList } = node;
+    if (dataList?.length) {
+      // 添加marker
+      dataList.forEach((item) => {
+        checked ? addMarker(item) : removeMarker(item);
+      });
+    } else {
+      checked ? addMarker(node) : removeMarker(node);
+    }
+  };
+  // 处理树形图
+  const handleTreeData = (data) => {
+    return data.map((item, i) => {
+      return {
+        ...item,
+        deviceCode: item.companyName,
+        class: 'first-level',
+      };
+    });
+  };
+  const mergeTreeArrays = (arrA, arrB, fieldsToMerge) => {
+    return arrA.map((itemA, index) => {
+      const itemB = arrB[index];
+      if (!itemB) return itemA;
+
+      // 合并指定字段
+      const mergedItem = { ...itemA };
+      // 判断是否有勾选的更新marker位置
+      const idx = markers.findIndex((item) => item.id === itemB.id);
+      if (idx !== -1) {
+        markers[idx].marker.setPosition([itemB.longitude, itemB.latitude]);
+      }
+
+      fieldsToMerge.forEach((field) => {
+        if (field in itemB) {
+          mergedItem[field] = itemB[field];
+        }
+      });
+
+      // 递归处理子节点
+      if (itemA.dataList && itemB.dataList) {
+        mergedItem.dataList = mergeTreeArrays(itemA.dataList, itemB.dataList, fieldsToMerge);
+      }
+
+      return mergedItem;
+    });
+  };
+  // 加载mqtt
+  const loadMqtt = () => {
+    client = mqtt.connect(MQTT_IP, MQTT_OPTIONS);
+    client.on('connect', () => {
+      // console.log('已经连接成功');
+      // 这里可以订阅多个主题
+      client.subscribe([`satelcom/upload/${getTenantId()}`], () => {
+        console.log(`订阅了主题`);
+      });
+    });
+    client.on('message', (topicPath, message) => {
+      if (message) {
+        // console.log('收到消息', JSON.parse(message.toString('utf-8')));
+        const data = JSON.parse(message.toString('utf-8'));
+        const tree = handleTreeData(data);
+        treeData.value = mergeTreeArrays(treeData.value, tree, ['status', 'latitude', 'longitude']);
+        console.log(treeData.value);
+      }
+    });
+  };
 
   // 轨迹回放
-  const handlePlay = () => {
-    router.push({ path: '/map/trajectory', query: { code: 1 } });
+  const handlePlay = (page) => {
+    const { deviceCode, latitude, longitude } = deviceInfo.value;
+    router.push({ path: `/map/${page}`, query: { deviceCode, lat: latitude, lng: longitude } });
   };
   // 是否展示详情
   const showDeviceInfo = ref<boolean>(false);
   // 关闭弹窗
   const handleClose = () => {
-    if (unref(markerClick)) {
-      markerClick.value = false;
-    } else {
-      showDeviceInfo.value = false;
-    }
+    setTimeout(() => {
+      if (!unref(closeModal)) {
+        closeModal.value = true;
+      } else {
+        showDeviceInfo.value = false;
+      }
+    }, 350);
   };
+  // 切换tab
+  const handleTabClick = (val: any) => {
+    status.value = val;
+    getDeviceListApi();
+  };
+
+  onMounted(async () => {
+    // 获取设备列表
+    await getDeviceListApi();
+    // mqtt更新设备状态以及经纬度
+    setTimeout(() => {
+      loadMqtt();
+    }, 350);
+    // 初始化地图
+    initMap();
+    // 获取在线离线设备
+    OnOffLineCountApi();
+  });
+
+  onBeforeUnmount(() => {
+    // 关闭mqtt
+    client.end();
+  });
 </script>
 <style lang="less" scoped>
   @keyframes blink {
@@ -275,8 +415,11 @@
     flex: 1;
     width: 100%;
     padding: 0.22rem 0.3rem;
+    overflow: hidden;
     &-left {
       width: 3rem;
+      display: flex;
+      flex-direction: column;
       .device-status {
         padding: 0.18rem 0.22rem 0.22rem 0.22rem;
         align-items: center;
@@ -285,6 +428,7 @@
         background-size: 100% 100%;
         border-radius: 8px;
         margin-bottom: 0.19rem;
+        position: relative;
         &-item {
           display: flex;
           flex: 1;
@@ -314,6 +458,23 @@
           height: 0.15rem;
           background-color: #d54941;
         }
+        .active-line {
+          width: 0.14rem;
+          height: 0.02rem;
+          background-color: @primary-color;
+          bottom: 0.1rem;
+          position: absolute;
+          transition: all 0.3s;
+          transform: translateX(0.3rem);
+        }
+        .active-line.active-0 {
+          background-color: #3ebf65;
+          transform: translateX(1.1rem);
+        }
+        .active-line.active-1 {
+          background-color: #d54941;
+          transform: translateX(1.9rem);
+        }
       }
       .search-box {
         margin-bottom: 0.19rem;
@@ -329,6 +490,8 @@
         }
       }
       .search-list {
+        flex: 1;
+        overflow: auto;
         :deep(.first-level) {
           .ant-tree-title {
             color: rgba(0, 0, 0, 0.7);
@@ -521,5 +684,10 @@
     // .device-info-content::-webkit-scrollbar-thumb:hover {
     //   background: #555;
     // }
+    .empty-text {
+      margin-top: -0.34rem;
+      color: #999999;
+      font-size: 0.14rem;
+    }
   }
 </style>

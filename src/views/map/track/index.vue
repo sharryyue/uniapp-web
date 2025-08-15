@@ -18,6 +18,7 @@
   import { useListPage } from '/@/hooks/system/useListPage';
   import { BasicColumn } from '/@/components/Table';
   import { useRoute } from 'vue-router';
+  import mqtt from 'mqtt';
 
   interface tableDataType {
     lat: number;
@@ -70,14 +71,24 @@
     },
   });
   const [registerTable, { setProps }] = tenantTableContext;
+  // mqtt
+  let client: any = null;
+  const MQTT_IP = import.meta.env.VITE_MQTT_HOST; //mqtt地址端口
+  const MQTT_OPTIONS = {
+    connectTimeout: 5000, //连接超时时间
+    clientId: new Date().getTime().toString(), //客户端id
+    clean: false,
+  };
+
   // 地图
   let map: any = null;
   const aMapKey = import.meta.env.VITE_A_MAP_KEY;
   var polyline;
   let marker = null as any;
-  let point = [116.478935, 39.997761];
-  let currentPoint = point;
-  let passedPath = [point];
+  let point = [];
+  let currentPoint: any = [];
+  //   let passedPath = [point];
+  let passedPath: Array<[string, string]> = [];
   //地图移动
   let mapMoveFlag = false;
 
@@ -93,7 +104,7 @@
         // maxZoom: 14, // 设置最大层级
         // zooms:[4,18],
         //初始化地图中心点位置
-        center: point,
+        center: [route.query.lng, route.query.lat],
       });
       // 添加标记点
       addMarker();
@@ -141,7 +152,7 @@
   const addMarker = () => {
     marker = new AMap.Marker({
       icon: deviceIcon,
-      position: point,
+      position: [route.query.lng, route.query.lat],
       offset: new AMap.Pixel(-16.5, -26),
     });
     map.add(marker);
@@ -181,6 +192,7 @@
   };
   // 当收到新坐标时，启动动画逐帧更新位置
   const startMoveAnimation = (newLat, newLng) => {
+    console.log(newLat, newLng);
     const duration = 1000; // 动画时长（毫秒）
     const startTime = Date.now();
     const pos = marker.getPosition();
@@ -213,23 +225,54 @@
     animate();
   };
   let interval = null as any;
-  onMounted(() => {
-    initMap();
-    rect.value = tableRef.value?.getBoundingClientRect();
-    interval = setInterval(() => {
-      currentPoint = [currentPoint[0] - 0.0001, currentPoint[1] - 0.0001];
-      startMoveAnimation(currentPoint[1], currentPoint[0]);
+  const loadMqtt = () => {
+    client = mqtt.connect(MQTT_IP, MQTT_OPTIONS);
+    client.on('connect', () => {
+      // 这里可以订阅多个主题
+      client.subscribe([`satelcom/phone/${route.query.deviceCode}`], () => {
+        console.log(`订阅了主题`);
+      });
+    });
+    client.on('message', (topicPath, message) => {
+      if (message) {
+        // console.log('收到消息', JSON.parse(message.toString('utf-8')));
+        const data = JSON.parse(message.toString('utf-8'));
+        const { longitude, latitude } = data;
+        currentPoint = [longitude, latitude];
+        startMoveAnimation(currentPoint[1], currentPoint[0]);
 
-      const isInView = isMarkerInView();
-      console.log(isInView);
-      if (!isInView && !mapMoveFlag) {
-        map.setCenter(currentPoint);
+        const isInView = isMarkerInView();
+        if (!isInView && !mapMoveFlag) {
+          map.setCenter(currentPoint);
+        }
       }
-    }, 1000);
+    });
+  };
+  onMounted(() => {
+    const { lng, lat } = route.query;
+    if (lng && lat) {
+      initMap();
+      rect.value = tableRef.value?.getBoundingClientRect();
+      // mqtt更新设备状态以及经纬度
+      currentPoint = [route.query?.longitude, route.query?.latitude];
+      loadMqtt();
+      //     interval = setInterval(() => {
+      //       currentPoint = [currentPoint[0] - 0.0001, currentPoint[1] + 0.0001];
+      //       startMoveAnimation(currentPoint[1], currentPoint[0]);
+
+      //       const isInView = isMarkerInView();
+      //       console.log(isInView);
+      //       if (!isInView && !mapMoveFlag) {
+      //         map.setCenter(currentPoint);
+      //       }
+      //     }, 1000);
+      //
+    }
   });
   onBeforeUnmount(() => {
     clearInterval(interval);
-    interval = null;
+    interval = null; // 关闭mqtt
+    client.end();
   });
 </script>
 

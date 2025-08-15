@@ -47,6 +47,7 @@
   import { useListPage } from '/@/hooks/system/useListPage';
   import { BasicColumn } from '/@/components/Table';
   import { useRoute } from 'vue-router';
+  import { locationList } from '../map.api';
 
   interface tableDataType {
     lat: number;
@@ -103,7 +104,7 @@
   const [registerForm, { setFieldsValue }] = useForm({
     schemas: [
       {
-        field: 'code',
+        field: 'deviceCode',
         component: 'Input',
         label: '设备编号',
         componentProps: {
@@ -150,7 +151,10 @@
 
   // 搜索
   const handleSubmit = (values) => {
-    console.log(values);
+    setFieldsValue({
+      deviceCode: route.query.deviceCode,
+    });
+    locationListApi(values);
   };
 
   const initMap = () => {
@@ -241,10 +245,25 @@
     marker.stopMove();
   }
 
-  onMounted(() => {
+  // 获取轨迹
+  const locationListApi = async (params) => {
+    const { fieldTime } = params;
+    const data = await locationList({
+      deviceCode: route.query.deviceCode,
+      startTime: fieldTime ? fieldTime[0] : '',
+      endTime: fieldTime ? fieldTime[1] : '',
+    });
+    lineArr = data.map((item) => {
+      return [item.longitude, item.latitude];
+    });
+    // console.log(lineArr);
+  };
+
+  onMounted(async () => {
+    await locationListApi({});
     initMap();
     setFieldsValue({
-      code: route.query.code,
+      deviceCode: route.query.deviceCode,
     });
   });
 </script>

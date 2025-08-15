@@ -58,6 +58,7 @@
           </template>
           <template #emptyText>
             <img class="table-empty" src="/@/assets/images/empty.png" alt="暂无数据" />
+            <div class="empty-text">暂无数据</div>
           </template>
           <!-- 添加antd的TableSummary功能兼容老的summary（表尾合计） -->
           <template v-if="showSummaryRef && !getBindValues.showSummary" #summary="data">
@@ -509,6 +510,12 @@
       .table-empty {
         width: 1.42rem;
         height: 1.42rem;
+      }
+      .empty-text {
+        // position: absolute;
+        margin-top: -0.17rem;
+        color: #999999;
+        font-size: 0.13rem;
       }
     }
 

@@ -13,7 +13,7 @@
   >
     <span class="cursor-pointer flex items-center">
       <!-- <Icon icon="ion:language" /> -->
-      <img :src="languageIcon || '@/assets/images/language.png'" style="width: 0.37rem; height: 0.37rem" />
+      <img :src="languageIcon || languageImage" style="width: 0.37rem; height: 0.37rem" />
       <span v-if="showText">{{ getLocaleText }}</span>
     </span>
   </Dropdown>
@@ -26,6 +26,7 @@
   import { Icon } from '/@/components/Icon';
   import { useLocale } from '/@/locales/useLocale';
   import { localeList } from '/@/settings/localeSetting';
+  import languageImage from '@/assets/images/language.png';
 
   const props = defineProps({
     /**

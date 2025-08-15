@@ -32,7 +32,7 @@
                 </div>
               </div>
             </div> -->
-            <div class="" style="height: 230px; position: relative">
+            <div class="" style="position: relative">
               <a-form ref="formRef" :model="formData" v-if="activeKey === 1">
                 <!-- 身份验证 begin -->
                 <div class="aui-account aui-account-line aui-forgot">
