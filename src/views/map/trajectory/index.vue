@@ -205,6 +205,14 @@
     // }, 1000);
   };
 
+  // 清除marker
+  const clearMarker = () => {
+    if (marker) {
+      marker.setMap(null);
+      marker = null;
+    }
+  };
+
   const addPolyline = () => {
     polyline = new AMap.Polyline({
       map,
@@ -246,7 +254,7 @@
   }
 
   // 获取轨迹
-  const locationListApi = async (params) => {
+  const locationListApi = async (params, type?: string) => {
     const { fieldTime } = params;
     const data = await locationList({
       deviceCode: route.query.deviceCode,
@@ -256,11 +264,24 @@
     lineArr = data.map((item) => {
       return [item.longitude, item.latitude];
     });
-    // console.log(lineArr);
+    if (!type) {
+      // 停止播放
+      stopAnimation();
+      if (lineArr?.length) {
+        // 更新地图中心点 marker位置 轨迹
+        marker.setPosition(lineArr[0]);
+        map.setCenter(lineArr[0]);
+        polyline.show();
+        polyline.setPath(lineArr);
+      } else {
+        // 隐藏轨迹
+        polyline.hide();
+      }
+    }
   };
 
   onMounted(async () => {
-    await locationListApi({});
+    await locationListApi({}, 'init');
     initMap();
     setFieldsValue({
       deviceCode: route.query.deviceCode,

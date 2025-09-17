@@ -33,6 +33,7 @@
           checkable
           :tree-data="treeData"
           :defaultExpandAll="!!treeData.length"
+          v-model:checkedKeys="checkedKeys"
           :fieldNames="{ children: 'dataList', title: 'deviceCode', key: 'deviceCode' }"
           @check="onCheck"
         >
@@ -116,7 +117,7 @@
   import { TreeDataItem } from 'ant-design-vue/es/tree/Tree';
   import AMapLoader from '@amap/amap-jsapi-loader';
   import vClickOutside from '/@/directives/clickOutside';
-  import deviceIcon from '/@/assets/icons/device_icon.jpg';
+  // import deviceIcon from '/@/assets/icons/device_icon.jpg';
   import faultIcon from '/@/assets/icons/device_fault.jpg';
   import { BasicTable } from '/@/components/Table';
   import { useListPage } from '/@/hooks/system/useListPage';
@@ -125,6 +126,10 @@
   import { getDeviceList, OnOffLineCount } from '../map.api';
   import { getTenantId } from '/@/utils/auth';
   import mqtt from 'mqtt';
+
+  defineOptions({
+    name: 'map-board',
+  });
 
   interface tableDataType {
     lat: number;
@@ -191,6 +196,8 @@
   // 设备列表
   const treeData = ref<TreeDataItem[]>([]);
   const deviceCount = ref<object>({});
+  const checkedKeys = ref<string[]>([]);
+  const checkedKeysBak = ref<string[]>([]);
   // 设备详情
   const deviceInfo = ref<deviceType>({ id: '', deviceCode: '', latitude: '', longitude: '' });
 
@@ -275,6 +282,8 @@
     return getDeviceList({ status: unref(status) === 'all' ? '' : unref(status), deviceCode: unref(deviceCode) }).then((res) => {
       // const { result } = res;
       treeData.value = handleTreeData(res);
+      // 赋值已经选择
+      checkedKeys.value = unref(checkedKeysBak);
     });
   };
 
@@ -285,12 +294,26 @@
     });
   };
   // 选择设备
-  const onCheck = (checkedKeys, e) => {
+  const onCheck = (keys, e) => {
     closeModal.value = false;
+
     // 取子集
     const { checked, node } = e;
-    // 选中
     const { dataList } = node;
+
+    if (checked) {
+      checkedKeysBak.value = unref(checkedKeysBak).concat(keys);
+      // 去重
+      checkedKeysBak.value = [...new Set(unref(checkedKeysBak))];
+    } else {
+      if (dataList?.length) {
+        const code = dataList.map((item) => item.deviceCode);
+        checkedKeysBak.value = unref(checkedKeysBak).filter((item) => !code.includes(item));
+      } else {
+        checkedKeysBak.value = unref(checkedKeysBak).filter((item) => ![node.deviceCode].includes(item));
+      }
+    }
+    // 选中
     if (dataList?.length) {
       // 添加marker
       dataList.forEach((item) => {
@@ -312,7 +335,9 @@
   };
   const mergeTreeArrays = (arrA, arrB, fieldsToMerge) => {
     return arrA.map((itemA, index) => {
-      const itemB = arrB[index];
+      // const itemB = arrB[index];
+      // 默认只有两级 第一级别是公司，第二级别是设备
+      const itemB = arrB.find((item) => item.companyId === itemA.companyId);
       if (!itemB) return itemA;
 
       // 合并指定字段
@@ -337,26 +362,6 @@
       return mergedItem;
     });
   };
-  // 加载mqtt
-  const loadMqtt = () => {
-    client = mqtt.connect(MQTT_IP, MQTT_OPTIONS);
-    client.on('connect', () => {
-      // console.log('已经连接成功');
-      // 这里可以订阅多个主题
-      client.subscribe([`satelcom/upload/${getTenantId()}`], () => {
-        console.log(`订阅了主题`);
-      });
-    });
-    client.on('message', (topicPath, message) => {
-      if (message) {
-        // console.log('收到消息', JSON.parse(message.toString('utf-8')));
-        const data = JSON.parse(message.toString('utf-8'));
-        const tree = handleTreeData(data);
-        treeData.value = mergeTreeArrays(treeData.value, tree, ['status', 'latitude', 'longitude']);
-        console.log(treeData.value);
-      }
-    });
-  };
 
   // 轨迹回放
   const handlePlay = (page) => {
@@ -376,11 +381,31 @@
     }, 350);
   };
   // 切换tab
-  const handleTabClick = (val: any) => {
+  const handleTabClick = async (val: any) => {
+    // 先暂停mqtt
+    client.end(true);
     status.value = val;
-    getDeviceListApi();
+    await getDeviceListApi();
+    loadMqtt();
   };
-
+  // 加载mqtt
+  const loadMqtt = () => {
+    client = mqtt.connect(MQTT_IP, MQTT_OPTIONS);
+    client.on('connect', () => {
+      // console.log('已经连接成功');
+      // 这里可以订阅多个主题
+      client.subscribe([`satelcom/upload/${getTenantId()}`], () => {
+        // console.log(`订阅了主题`);
+      });
+    });
+    client.on('message', (topicPath, message) => {
+      if (message) {
+        const data = JSON.parse(message.toString('utf-8'));
+        const tree = handleTreeData(data);
+        treeData.value = mergeTreeArrays(treeData.value, tree, ['status', 'latitude', 'longitude']);
+      }
+    });
+  };
   onMounted(async () => {
     // 获取设备列表
     await getDeviceListApi();
@@ -398,6 +423,8 @@
     // 关闭mqtt
     client.end();
   });
+
+  // 如果页面缓存 需要在actived中重新加载mqtt
 </script>
 <style lang="less" scoped>
   @keyframes blink {

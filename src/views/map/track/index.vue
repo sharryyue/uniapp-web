@@ -272,7 +272,7 @@
   onBeforeUnmount(() => {
     clearInterval(interval);
     interval = null; // 关闭mqtt
-    client.end();
+    client?.end();
   });
 </script>
 

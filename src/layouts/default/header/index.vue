@@ -245,7 +245,7 @@
     // update-end--author:liaozhiyang---date:20240407---for：【QQYUN-8762】顶栏高度
     align-items: center;
     border-radius: 0.15rem;
-    background: url(../../../assets/images/top-avatar.png) no-repeat !important;
+    background: url(../../../assets/images/top-header.jpg) no-repeat !important;
     background-size: 100% 100% !important;
 
     .headerIntroductionClass {
